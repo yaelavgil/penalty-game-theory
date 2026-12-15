@@ -1,0 +1,1220 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>מבית הכלא למגרש הכדורגל — גור אבגיל</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&display=swap">
+<style>
+:root{
+  --navy-1:#0c1f4a;
+  --navy-2:#081530;
+  --navy-3:#040c1d;
+  --neon:#3fd0ff;
+  --neon-dim:rgba(63,208,255,.45);
+  --amber:#ffc83d;
+  --amber-deep:#f59e00;
+  --chalk:#ffffff;
+  --grass:#1c8a44;
+  --red:#ff6b6b;
+  --ink:#06142e;
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--navy-3);color:var(--chalk);
+     font-family:'Assistant',system-ui,-apple-system,'Arial Hebrew',sans-serif;
+     overflow:hidden}
+
+/* ================= במה ================= */
+#stage{position:fixed;inset:0}
+.slide{
+  position:absolute;inset:0;display:none;
+  flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  padding-block:5.6vh 9vh;
+  padding-left:max(4.5vw,env(safe-area-inset-left,0px));
+  padding-right:max(4.5vw,env(safe-area-inset-right,0px));
+  overflow:hidden;
+}
+.slide.on{display:flex;animation:in .34s cubic-bezier(.2,.8,.3,1) both}
+@keyframes in{from{opacity:0;transform:translateY(16px) scale(.995)}to{opacity:1;transform:none}}
+
+/* רקע אצטדיון */
+.slide::before{
+  content:"";position:absolute;inset:0;z-index:0;
+  background:
+    radial-gradient(42% 30% at 12% 2%, rgba(170,225,255,.30) 0%, transparent 62%),
+    radial-gradient(42% 30% at 88% 2%, rgba(170,225,255,.30) 0%, transparent 62%),
+    radial-gradient(90% 65% at 50% 8%, rgba(63,208,255,.12) 0%, transparent 70%),
+    linear-gradient(180deg, var(--navy-1) 0%, var(--navy-2) 52%, var(--navy-3) 100%);
+}
+/* רצועת דשא תחתונה */
+.slide::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:13%;z-index:0;
+  background:
+    linear-gradient(180deg, transparent 0%, rgba(28,138,68,.30) 38%, rgba(28,138,68,.52) 100%),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.05) 0 6vw, transparent 6vw 12vw);
+  border-top:2px solid rgba(255,255,255,.18);
+}
+.slide > *{position:relative;z-index:2}
+
+/* ================= דודלים ================= */
+.doodle{position:absolute;z-index:1;pointer-events:none;opacity:.85}
+.doodle.tl{top:4%;right:5%}
+.doodle.tr{top:4%;left:5%}
+.doodle.bl{bottom:16%;right:4%}
+.doodle.br{bottom:16%;left:4%}
+.doodle svg{display:block;width:clamp(56px,8vw,118px);height:auto}
+.spark{position:absolute;z-index:1;pointer-events:none}
+.spark svg{width:clamp(26px,3.6vw,54px);height:auto;display:block}
+
+/* ================= רכיבי כותרת ================= */
+.badge{
+  display:inline-flex;align-items:center;gap:.5em;
+  border:2px solid var(--neon);border-radius:999px;
+  padding:.35em 1.3em;margin-bottom:2.4vh;
+  background:rgba(8,21,48,.75);
+  box-shadow:0 0 18px var(--neon-dim), inset 0 0 14px rgba(63,208,255,.14);
+  font-size:clamp(12px,1.55vw,20px);font-weight:800;letter-spacing:2.5px;
+}
+.plate{
+  display:inline-block;position:relative;
+  background:linear-gradient(180deg,#0e2452,#07142f);
+  border:3px solid var(--neon);border-radius:14px;
+  box-shadow:0 0 26px var(--neon-dim), inset 0 0 22px rgba(63,208,255,.12);
+  padding:.26em .75em .3em;
+  transform:skewX(-6deg);
+}
+.plate > *{transform:skewX(6deg);display:block}
+.plate.amber{border-color:var(--amber);box-shadow:0 0 26px rgba(255,200,61,.4), inset 0 0 22px rgba(255,200,61,.1)}
+
+h1{font-family:'Assistant','Arial Hebrew',sans-serif;font-weight:700;margin:0;
+   font-size:clamp(31.08px,7.4vw,111px);line-height:1.02;text-wrap:balance;
+   text-shadow:0 .5vh 0 rgba(0,0,0,.4), 0 0 32px rgba(63,208,255,.3)}
+h2{font-family:'Assistant','Arial Hebrew',sans-serif;font-weight:700;margin:0;
+   font-size:clamp(23.68px,5.03vw,76.96px);line-height:1.02;text-wrap:balance;
+   text-shadow:0 .4vh 0 rgba(0,0,0,.35)}
+.sub{font-size:clamp(16px,2.35vw,34px);font-weight:600;line-height:1.42;
+     max-width:21ch;margin-top:2.8vh;text-wrap:balance}
+.sub.wide{max-width:30ch}
+.pill{display:inline-block;border:2px solid rgba(255,255,255,.55);border-radius:999px;
+      padding:.4em 1.2em;background:rgba(6,20,46,.72);font-weight:700;
+      font-size:clamp(14px,1.95vw,28px);margin-top:2.6vh;line-height:1.35;max-width:34ch}
+.tiny{font-size:clamp(11px,1.32vw,17px);opacity:.62;margin-top:3vh;font-weight:600;
+      max-width:46ch;line-height:1.6}
+.amber{color:var(--amber)}
+.neon{color:var(--neon)}
+.red{color:var(--red)}
+u.sq{text-decoration:none;box-shadow:inset 0 -.28em 0 rgba(255,200,61,.55)}
+
+/* מספר ענק */
+.huge{font-family:'Assistant','Arial Hebrew',sans-serif;font-weight:700;
+      font-size:clamp(62.16px,16.28vw,229.4px);line-height:1.02;color:var(--amber);
+      text-shadow:0 1vh 0 rgba(0,0,0,.4), 0 0 44px rgba(255,200,61,.35);
+      font-variant-numeric:tabular-nums}
+.huge small{display:block;font-family:'Assistant',sans-serif;font-weight:800;
+            font-size:clamp(15px,2.25vw,32px);color:var(--chalk);letter-spacing:1.5px;
+            text-shadow:none;margin-top:1.2vh;opacity:.95}
+
+/* ================= דילמת האסיר ================= */
+.setup{font-size:clamp(13px,1.85vw,26px);font-weight:700;line-height:1.4;
+       max-width:40ch;margin-top:.4vh;opacity:.9;text-wrap:balance}
+.matrix{display:grid;grid-template-columns:clamp(84px,12vw,158px) 1fr 1fr;
+        gap:clamp(5px,.8vw,12px);margin-top:2.4vh;
+        width:100%;max-width:min(94vw,1020px)}
+.mh{display:grid;place-items:center;text-align:center;padding:.55em .3em;
+    border:2px solid var(--neon);border-radius:12px;background:rgba(10,32,72,.82);
+    font-weight:800;font-size:clamp(11px,1.5vw,21px);line-height:1.2;
+    box-shadow:inset 0 0 14px rgba(63,208,255,.12)}
+.mh.corner{border-color:transparent;background:transparent;box-shadow:none}
+.mh .ic{font-size:1.45em;line-height:1;display:block;margin-bottom:.12em}
+.mh .who{display:block;font-size:.78em;opacity:.72;font-weight:700}
+.mh .mug{width:clamp(38px,5.2vw,74px);aspect-ratio:1;border-radius:50%;object-fit:cover;
+         object-position:50% 30%;border:2px solid var(--amber);display:block;margin:0 auto .25em;
+         box-shadow:0 0 14px rgba(255,200,61,.45);filter:brightness(1.3) saturate(1.15)}
+.cell{border:2px solid rgba(255,255,255,.28);border-radius:12px;
+      background:rgba(4,12,29,.75);padding:.7em .5em;
+      display:grid;gap:.3em;place-content:center;justify-items:stretch}
+.cell .big{font-family:'Assistant','Arial Hebrew',sans-serif;font-weight:700;
+           font-size:clamp(14.06px,2.37vw,35.52px);line-height:1.02;text-align:center}
+.cell .sm{font-size:clamp(10px,1.3vw,18px);font-weight:700;opacity:.62;text-align:center;
+          font-variant-numeric:tabular-nums}
+.cell .r{display:grid;grid-template-columns:2.1em 1fr;align-items:baseline;gap:.3em;
+         text-align:right;font-size:clamp(12px,1.75vw,25px);font-weight:800;line-height:1.3}
+.cell .r b{color:var(--neon);font-size:.86em;font-weight:800}
+.cell.best{border-color:var(--amber);background:rgba(255,200,61,.14)}
+.cell.best .big{color:var(--amber)}
+.cell.trap{border-color:var(--red);background:rgba(255,107,107,.13)}
+.cell.trap .big{color:var(--red)}
+.para{display:inline-flex;align-items:center;gap:.7em;margin-top:2.8vh;
+      border:2px solid var(--amber);border-radius:14px;padding:.5em 1.1em;
+      background:rgba(255,200,61,.1);box-shadow:0 0 22px rgba(255,200,61,.25);
+      font-weight:800;font-size:clamp(13px,1.9vw,27px);line-height:1.35;
+      max-width:44ch;text-align:right}
+.para .lb{font-size:1.5em;line-height:1}
+
+/* ================= שני מצבים · שתי תשובות ================= */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,2vw,28px);
+     margin-top:2.4vh;width:100%;max-width:min(94vw,1040px);text-align:right}
+.card{border:3px solid rgba(255,255,255,.26);border-radius:18px;
+      background:rgba(4,12,29,.74);padding:clamp(11px,1.9vw,24px);
+      display:flex;flex-direction:column;gap:.9vh}
+.card.a{border-color:var(--neon);box-shadow:0 0 22px var(--neon-dim)}
+.card.b{border-color:var(--amber);box-shadow:0 0 22px rgba(255,200,61,.3)}
+.card .hd{font-family:'Assistant','Arial Hebrew',sans-serif;font-weight:700;
+          font-size:clamp(15.54px,2.59vw,37px);line-height:1.02;text-align:center;
+          padding-bottom:.6vh;border-bottom:2px solid rgba(255,255,255,.18)}
+.card.a .hd{color:var(--neon)} .card.b .hd{color:var(--amber)}
+.card .ln{font-size:clamp(12px,1.68vw,23px);font-weight:700;line-height:1.35}
+.card .ln b{display:block;font-size:1.12em}
+.card .ln.key{border-top:2px dashed rgba(255,255,255,.2);padding-top:.9vh;margin-top:.2vh}
+.both{margin-top:2.6vh;border:2px solid var(--amber);border-radius:14px;
+      background:rgba(255,200,61,.1);box-shadow:0 0 22px rgba(255,200,61,.25);
+      padding:.55em 1.1em;font-weight:800;line-height:1.35;
+      font-size:clamp(13px,1.9vw,27px);max-width:42ch}
+
+/* ================= שאלה ותשובה ================= */
+.qa{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);
+    gap:clamp(14px,3vw,46px);align-items:center;margin-top:1.6vh;
+    width:100%;max-width:min(94vw,1060px)}
+.bub{position:relative;background:var(--amber);color:var(--ink);
+     border-radius:clamp(20px,3vw,38px);padding:clamp(14px,2.4vw,30px) clamp(12px,2vw,26px);
+     box-shadow:0 0 30px rgba(255,200,61,.45);
+     font-family:'Assistant','Arial Hebrew',sans-serif;font-weight:700;
+     font-size:clamp(17.76px,3.26vw,47.36px);line-height:1.02;text-align:center}
+.bub::after{content:"";position:absolute;bottom:-14px;right:22%;
+            border:14px solid transparent;border-top-color:var(--amber);border-bottom:0}
+.ans{position:relative;border:3px solid var(--neon);border-radius:18px;
+     background:rgba(8,21,48,.85);box-shadow:0 0 26px var(--neon-dim);
+     padding:clamp(18px,2.8vw,34px) clamp(14px,2.2vw,28px) clamp(14px,2vw,24px);
+     font-size:clamp(14px,2.1vw,31px);font-weight:700;line-height:1.42;text-align:right}
+.ans .tag{position:absolute;top:-.85em;right:clamp(14px,2.2vw,28px);
+          background:var(--amber);color:var(--ink);border-radius:999px;
+          padding:.12em .9em;font-weight:800;font-size:clamp(12px,1.6vw,22px);
+          letter-spacing:1px;box-shadow:0 0 16px rgba(255,200,61,.5)}
+@media (max-aspect-ratio:1/1){.qa{grid-template-columns:1fr}.bub::after{right:46%}}
+
+/* ================= אנימציית הפנדל ================= */
+.pk{position:relative;width:min(80vw,640px);aspect-ratio:300/190;margin-top:1.4vh}
+.pk .goal{position:absolute;inset:0;width:100%;height:100%}
+.pk .kp{position:absolute;left:50%;top:34%;width:13%;z-index:2;
+        transform-origin:50% 90%;animation:dive 3s cubic-bezier(.3,.7,.3,1) infinite both}
+.pk .bl{position:absolute;left:50%;bottom:2%;z-index:3;
+        font-size:clamp(28px,5vw,64px);line-height:1;
+        filter:drop-shadow(0 .5vh .5vh rgba(0,0,0,.5));
+        animation:shot 3s cubic-bezier(.35,.15,.5,1) infinite both}
+.pk .fl{position:absolute;left:21%;top:17%;width:11%;aspect-ratio:1;z-index:1;
+        border-radius:50%;background:radial-gradient(circle,rgba(255,200,61,.95),transparent 68%);
+        opacity:0;animation:flash 3s linear infinite both}
+.pk .spot{position:absolute;left:50%;bottom:1.5%;width:7%;aspect-ratio:3/1;
+          transform:translateX(-50%);border-radius:50%;
+          background:rgba(255,255,255,.35);z-index:1}
+@keyframes shot{
+  0%,14%   {left:50%;bottom:2%;  transform:translateX(-50%) scale(1)   rotate(0deg)}
+  34%      {left:38%;bottom:36%; transform:translateX(-50%) scale(.84) rotate(240deg)}
+  52%,100% {left:25%;bottom:58%; transform:translateX(-50%) scale(.66) rotate(520deg)}
+}
+@keyframes dive{
+  0%,16%   {transform:translate(-50%,0)   rotate(0deg)}
+  48%,100% {transform:translate(62%,14%)  rotate(26deg)}
+}
+@keyframes flash{
+  0%,50%{opacity:0;transform:scale(.3)}
+  56%{opacity:1;transform:scale(1.15)}
+  74%,100%{opacity:0;transform:scale(1.5)}
+}
+@media (prefers-reduced-motion:reduce){
+  .pk .kp,.pk .bl,.pk .fl{animation:none}
+  .pk .bl{left:25%;bottom:58%}
+  .pk .kp{transform:translate(62%,14%) rotate(26deg)}
+}
+
+/* ================= חישוב על המסך ================= */
+.calc{display:inline-grid;gap:.4vh;margin-top:2.4vh;text-align:left;direction:ltr;
+      font-family:'Assistant','Arial Hebrew',sans-serif;font-weight:700;
+      font-variant-numeric:tabular-nums;
+      font-size:clamp(22.2px,4.44vw,65.12px);line-height:1.05}
+.calc .ln{display:grid;grid-template-columns:1.4em auto auto;align-items:baseline;gap:.25em}
+.calc .op{color:var(--neon)}
+.calc .un{font-family:'Assistant',sans-serif;font-weight:700;
+          font-size:clamp(12px,1.6vw,22px);opacity:.7;letter-spacing:1px;
+          padding-inline-start:.5em}
+.calc .rule{border-top:4px solid var(--amber);margin:.5vh 0;border-radius:4px}
+.calc .res{color:var(--amber);text-shadow:0 0 28px rgba(255,200,61,.4)}
+
+/* ================= ההגרלה החיה ================= */
+.pkbig{position:relative;width:min(68vw,545px);aspect-ratio:300/166;margin-top:.8vh}
+.pkbig .goal{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.pkbig .bl{position:absolute;left:50%;bottom:3%;z-index:3;
+  font-size:clamp(30px,5.4vw,70px);line-height:1;
+  transform:translateX(-50%);
+  filter:drop-shadow(0 .5vh .6vh rgba(0,0,0,.55))}
+.pkbig .bl.goL{animation:flyL .85s cubic-bezier(.28,.1,.45,1) forwards}
+.pkbig .bl.goR{animation:flyR .85s cubic-bezier(.28,.1,.45,1) forwards}
+@keyframes flyL{
+  0%  {left:50%;bottom:3%; transform:translateX(-50%) scale(1)  rotate(0deg)}
+  100%{left:25%;bottom:55%;transform:translateX(-50%) scale(.62) rotate(-560deg)}}
+@keyframes flyR{
+  0%  {left:50%;bottom:3%; transform:translateX(-50%) scale(1)  rotate(0deg)}
+  100%{left:75%;bottom:55%;transform:translateX(-50%) scale(.62) rotate(560deg)}}
+.pkbig .fl{position:absolute;top:12%;width:17%;aspect-ratio:1;z-index:2;opacity:0;
+  border-radius:50%;background:radial-gradient(circle,rgba(255,200,61,.95),transparent 68%)}
+.pkbig .fl.L{left:17%} .pkbig .fl.R{left:66%}
+.pkbig .fl.on{animation:pop .9s ease-out forwards}
+@keyframes pop{0%{opacity:0;transform:scale(.3)}30%{opacity:1;transform:scale(1.15)}100%{opacity:0;transform:scale(1.7)}}
+.pkbig .spot{position:absolute;left:50%;bottom:1%;width:8%;aspect-ratio:3/1;
+  transform:translateX(-50%);border-radius:50%;background:rgba(255,255,255,.3);z-index:1}
+
+.cd{position:absolute;inset:0;z-index:4;display:grid;place-items:center;
+  pointer-events:none;font-family:'Assistant','Arial Hebrew',sans-serif;font-weight:700;
+  font-size:clamp(66.6px,12.58vw,170.2px);line-height:1.02;color:var(--amber);
+  text-shadow:0 0 40px rgba(255,200,61,.85),0 .6vh 0 rgba(0,0,0,.5);opacity:0}
+.cd.go{animation:tick .72s cubic-bezier(.2,.8,.3,1) both}
+@keyframes tick{0%{opacity:0;transform:scale(1.9)}22%{opacity:1;transform:scale(1)}
+                72%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.8)}}
+
+.pips{display:flex;gap:clamp(8px,1.4vw,18px);justify-content:center;margin-top:1.4vh}
+.pips i{width:clamp(11px,1.5vw,20px);aspect-ratio:1;border-radius:50%;
+  border:2px solid rgba(255,255,255,.4);background:transparent;transition:.3s}
+.pips i.on{background:var(--amber);border-color:var(--amber);box-shadow:0 0 14px rgba(255,200,61,.7)}
+
+#drawState{margin-top:1.4vh;font-weight:800;font-size:clamp(15px,2.5vw,37px);
+  line-height:1.25;min-height:2.3em;text-wrap:balance;max-width:28ch}
+#kickBtn{margin-top:1.1vh;cursor:pointer;font-family:'Assistant',sans-serif;
+  display:inline-flex;align-items:center;gap:.5em;
+  border:3px solid var(--amber);border-radius:999px;color:var(--ink);
+  background:linear-gradient(180deg,#ffd964,#f0a800);
+  padding:.42em 1.5em;font-weight:800;font-size:clamp(15px,2.3vw,33px);
+  box-shadow:0 0 30px rgba(255,200,61,.6);animation:bob 1.5s ease-in-out infinite}
+#kickBtn[hidden]{display:none}
+#kickBtn:active{transform:scale(.95)}
+@keyframes bob{50%{transform:translateY(-7px)}}
+#drawHint{margin-top:.9vh;font-size:clamp(12px,1.7vw,24px);font-weight:700;
+  color:var(--neon);letter-spacing:.5px;min-height:1.5em;text-wrap:balance;max-width:32ch}
+
+/* השוואת מספרים / שלבים */
+.vs{display:flex;gap:clamp(12px,3vw,46px);justify-content:center;flex-wrap:wrap;
+    margin-top:3vh;width:100%;max-width:1060px}
+.col{flex:1 1 200px;min-width:0;border:3px solid rgba(255,255,255,.26);border-radius:18px;
+     background:rgba(4,12,29,.7);padding:clamp(12px,2.2vw,28px);
+     display:flex;flex-direction:column;align-items:center;gap:.6vh}
+.col .n{font-family:'Assistant','Arial Hebrew',sans-serif;font-size:clamp(31.08px,5.62vw,78.44px);
+        line-height:1.02;font-weight:700;font-variant-numeric:tabular-nums}
+.col .lbl{font-size:clamp(12px,1.6vw,21px);font-weight:700;opacity:.88;line-height:1.35}
+.col .n .ap{font-size:.4em;opacity:.7;vertical-align:.42em;margin-inline-end:.06em;
+            font-family:'Assistant',sans-serif;font-weight:800}
+.col.win{border-color:var(--amber);background:rgba(255,200,61,.13);box-shadow:0 0 24px rgba(255,200,61,.26)}
+.col.win .n{color:var(--amber)}
+.col.lose .n{color:var(--red)}
+
+/* שרשרת חצי-חצי */
+.chain{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;
+       gap:clamp(8px,1.8vw,26px);margin-top:3vh;
+       font-family:'Assistant','Arial Hebrew',sans-serif;font-weight:700;
+       font-size:clamp(29.6px,5.92vw,88.8px);line-height:1.02;font-variant-numeric:tabular-nums}
+.chain .ar{color:var(--neon);font-size:.6em}
+.chain .last{color:var(--amber);text-shadow:0 0 30px rgba(255,200,61,.45)}
+
+/* צעדים */
+.steps{list-style:none;padding:0;margin:2.6vh 0 0;counter-reset:s;
+       display:flex;flex-direction:column;gap:1.25vh;text-align:right}
+.steps li{font-size:clamp(14px,2.05vw,29px);font-weight:700;line-height:1.3}
+.steps li::before{counter-increment:s;content:counter(s);
+  display:inline-grid;place-items:center;width:1.7em;height:1.7em;border-radius:50%;
+  background:var(--amber);color:var(--ink);font-weight:800;margin-inline-end:.55em;
+  font-size:.74em;vertical-align:.12em}
+
+/* חריץ תמונה */
+.ph{position:relative;border:3px solid var(--neon);border-radius:18px;overflow:hidden;
+    box-shadow:0 0 26px var(--neon-dim);background:rgba(4,12,29,.8);
+    width:clamp(130px,19vw,250px);aspect-ratio:1/1.12;display:grid;place-items:center}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph .fb{display:none;font-size:clamp(40px,6vw,80px)}
+.ph.empty img{display:none}
+.ph.empty .fb{display:block}
+.ph.big{width:clamp(180px,27vw,350px)}
+.ph.sm{width:clamp(100px,13vw,180px);aspect-ratio:1/.92}
+.ph .cap{position:absolute;left:0;right:0;bottom:0;background:rgba(4,12,29,.9);
+         border-top:2px solid var(--neon);font-weight:800;padding:.4em .3em;
+         font-size:clamp(11px,1.4vw,19px)}
+.phrow{display:flex;gap:clamp(12px,2.6vw,38px);justify-content:center;flex-wrap:wrap;margin-top:2.4vh}
+
+.ball{font-size:clamp(40px,8vw,112px);line-height:1;
+      filter:drop-shadow(0 1vh .8vh rgba(0,0,0,.45))}
+
+/* ===== שקופית פתיחה ===== */
+.slide.title{justify-content:flex-start;padding-top:9vh}
+.slide.title .badge{font-size:clamp(13px,1.75vw,23px)}
+.byline{position:absolute;left:0;right:0;bottom:7.5vh;z-index:3;
+        display:flex;flex-direction:column;align-items:center;gap:.6vh}
+.byline .by{font-size:clamp(11px,1.4vw,19px);font-weight:700;letter-spacing:5px;
+            opacity:.6;margin-bottom:.2vh}
+.byline .who{
+  font-family:'Assistant','Arial Hebrew',sans-serif;font-weight:700;
+  font-size:clamp(19.24px,3.4vw,48.84px);line-height:1.02;color:var(--chalk);
+  border-top:3px solid var(--amber);border-bottom:3px solid var(--amber);
+  padding:.14em .9em;letter-spacing:1px;
+  box-shadow:0 0 22px rgba(255,200,61,.3)}
+.byline .where{font-size:clamp(12px,1.55vw,21px);font-weight:700;opacity:.72;letter-spacing:1.5px}
+
+/* ===== שקופית תמונה מלאה ===== */
+.slide.art{padding:0;justify-content:center}
+.slide.art::before{background:#02070f}
+.slide.art::after{display:none}
+.slide.art .art-img{position:absolute;inset:0;z-index:1;
+  background-position:center;background-repeat:no-repeat;background-size:contain}
+
+
+/* ===== רקע צילומי מלא ===== */
+.slide.bgp::before,.slide.bgp::after{display:none}
+.slide.bgp .bgimg{position:absolute;inset:0;z-index:0;
+  background-position:center;background-size:cover;background-repeat:no-repeat}
+.slide.bgp .bgimg::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(3,9,22,.84) 0%,rgba(3,9,22,.60) 42%,rgba(3,9,22,.90) 100%)}
+.slide.bgp.hard .bgimg::after{
+  background:linear-gradient(180deg,rgba(3,9,22,.90) 0%,rgba(3,9,22,.80) 42%,rgba(3,9,22,.94) 100%)}
+.slide.bgp.side .bgimg{background-position:22% center}
+
+/* ===== שקופית שהיא תמונה שלמה ===== */
+.slide.art .art-img{background-size:cover}
+.slide.art .byline{bottom:4.5vh;background:rgba(3,9,22,.86);backdrop-filter:blur(4px);
+  border:2px solid rgba(255,200,61,.45);box-shadow:0 0 34px rgba(0,0,0,.65);
+  border-radius:18px;padding:1.3vh 2.6vw 1.7vh;width:max-content;margin:0 auto;left:0;right:0}
+.slide.art .byline .who{font-size:clamp(30px,5.4vw,74px)}
+.slide.art .byline .by{font-size:clamp(12px,1.5vw,20px)}
+
+/* הרקע של שקף ״מהי תורת המשחקים״ — מקרבים כדי לגזור את הכותרת הצרובה */
+.slide.bgp.crop .bgimg{background-size:215%;background-position:24% 88%}
+
+/* ══ שפה אחידה: החתימה העליונה, חתוכה מהתמונות של יעל ══ */
+.topchip{position:absolute;top:1.4%;left:50%;transform:translateX(-50%);
+  z-index:5;pointer-events:none;width:10.4%;line-height:0;opacity:.92}
+.topchip img{display:block;width:100%;height:auto;
+  filter:saturate(1.04) drop-shadow(0 .2vh .5vh rgba(0,0,0,.4))}
+.slide.art .topchip{display:none}
+
+/* ══ שקף המקורות — שתי עמודות, נכנס למסך אחד ══ */
+.slide.srcwrap{justify-content:flex-start;padding-block:6.5vh 7vh}
+.srcs{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.1vw,16px);
+      width:100%;max-width:min(92vw,1060px);margin-top:2.2vh;text-align:right}
+.src{border:1.5px solid rgba(63,208,255,.3);border-radius:12px;
+     background:rgba(8,20,46,.55);padding:.7em .85em;
+     display:flex;flex-direction:column;gap:.2em}
+.src b{color:var(--amber);font-weight:800;font-size:clamp(12px,1.5vw,21px);line-height:1.2}
+.src span{font-size:clamp(10px,1.22vw,17px);line-height:1.4;opacity:.92;
+          direction:ltr;text-align:right}
+.src a{font-size:clamp(9px,1.06vw,15px);line-height:1.3;color:var(--neon);
+       direction:ltr;text-align:right;text-decoration:none;opacity:.85;word-break:break-all}
+.src em{font-style:normal;font-size:clamp(9px,1.08vw,15px);line-height:1.38;
+        opacity:.66;margin-top:.2em}
+@media (max-height:830px){
+  .slide.srcwrap{padding-block:5vh 6.5vh}
+  .srcs{gap:7px} .src{padding:.55em .7em}
+}
+
+/* ══ שליטה בזמן הבעיטה ══ */
+#drawCtl{display:flex;gap:clamp(6px,.8vw,12px);margin-top:1.4vh;flex-wrap:wrap;
+         justify-content:center}
+#drawCtl button{font-family:inherit;font-weight:800;cursor:pointer;
+  border-radius:999px;padding:.45em 1.1em;
+  font-size:clamp(11px,1.35vw,19px);
+  background:rgba(8,22,50,.9);color:var(--chalk);
+  border:2px solid rgba(63,208,255,.55)}
+#drawCtl button.main{background:linear-gradient(180deg,#ffdc6b,#efb203);
+  color:#0a1830;border-color:#ffdc6b}
+#drawCtl button[hidden]{display:none}
+
+/* ══ דילמת האסיר — נחשפת תא אחרי תא, כדי שאפשר יהיה לעקוב ══ */
+.matrix .cell{transition:opacity .42s ease, transform .42s cubic-bezier(.2,.8,.3,1),
+              box-shadow .42s ease, border-color .42s ease}
+.matrix .cell.hid{opacity:0;transform:scale(.93)}
+.matrix .cell.now{box-shadow:0 0 34px rgba(63,208,255,.6)}
+.matrix .cell.best.now{box-shadow:0 0 34px rgba(255,200,61,.65)}
+.matrix .cell.trap.now{box-shadow:0 0 36px rgba(255,107,107,.7)}
+.matrix .cell.fade{opacity:.3}
+.matrix .cell.cmp{transform:scale(1.04)}
+@keyframes cmpPulse{50%{transform:scale(1.07)}}
+.matrix .cell.cmp{animation:cmpPulse 1.8s ease-in-out infinite}
+.mh{transition:border-color .35s ease, box-shadow .35s ease, transform .35s ease, opacity .35s}
+.mh.dim{opacity:.4}
+.mh.lit{border-color:var(--amber);transform:translateY(-3px);
+        box-shadow:0 0 22px rgba(255,200,61,.55), inset 0 0 14px rgba(255,200,61,.14)}
+.para{transition:opacity .45s ease, transform .45s cubic-bezier(.2,.8,.3,1)}
+.para.hid{opacity:0 !important;transform:translateY(16px) !important}
+#bigNum{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate;display:inline-block}
+#bigNum .dg{display:inline-block;min-width:.58em;text-align:center}
+.mxhint{margin-top:1.4vh;font-size:clamp(11px,1.6vw,22px);font-weight:700;
+        color:var(--neon);letter-spacing:.3px;min-height:1.5em;text-wrap:balance}
+
+/* ══ שקף־תבנית: התמונה כבר מכילה מסגרות, והטקסט יושב בתוכן ══ */
+.slide.tmpl .bgimg::after{
+  background:linear-gradient(180deg,rgba(3,9,22,.30) 0%,rgba(3,9,22,.18) 40%,rgba(3,9,22,.55) 100%)}
+.slide.tmpl .f1,.slide.tmpl .f2{position:absolute;z-index:3;display:grid;
+  place-items:center;text-align:center;padding:0 1.6%}
+.slide.tmpl .f1{left:24.6%;top:6.3%;width:65.3%;height:18.6%;
+  font-family:'Assistant','Arial Hebrew',sans-serif;font-weight:700;line-height:1.02;
+  font-size:clamp(16.28px,3.4vw,50.32px);
+  text-shadow:0 .35vh .8vh rgba(0,0,0,.6)}
+.slide.tmpl .f2{left:27.2%;top:26.8%;width:54.7%;height:9.5%;
+  font-weight:700;line-height:1.2;font-size:clamp(11px,1.72vw,25px);
+  color:rgba(255,255,255,.92)}
+
+/* ══ אנימציות כניסה — מדורגות, קצרות, לא מעכבות את הדיבור ══ */
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes riseSkew{from{opacity:0;transform:skewX(-6deg) translateY(18px)}
+                    to{opacity:1;transform:skewX(-6deg)}}
+@keyframes floaty{50%{transform:translateY(-7px) rotate(5deg)}}
+@keyframes glowPulse{0%,100%{box-shadow:0 0 14px rgba(255,200,61,.25), inset 0 0 8px rgba(255,200,61,.06)}
+                     50%{box-shadow:0 0 46px rgba(255,200,61,.75), inset 0 0 26px rgba(255,200,61,.26)}}
+
+@media (prefers-reduced-motion:no-preference){
+  .slide.on > *:not(.topchip):not(.spark):not(.art-img):not(.bgimg):not(.vgif):not(.vcap):not(.vband){
+    animation:rise .44s cubic-bezier(.2,.8,.3,1) both}
+  .slide.on > *:nth-child(2){animation-delay:.07s}
+  .slide.on > *:nth-child(3){animation-delay:.14s}
+  .slide.on > *:nth-child(4){animation-delay:.21s}
+  .slide.on > *:nth-child(5){animation-delay:.28s}
+  .slide.on > *:nth-child(6){animation-delay:.35s}
+  .slide.on > *:nth-child(7){animation-delay:.42s}
+  .slide.on > .plate{animation-name:riseSkew}
+
+  /* כרטיסים, שורות ותאים נכנסים אחד־אחד בתוך הבלוק שלהם */
+  .slide.on .two > *,
+  .slide.on .steps > *,
+  .slide.on .phrow > *,
+  .slide.on .qa > *{animation:rise .46s cubic-bezier(.2,.8,.3,1) both}
+  .slide.on .two > *:nth-child(2),
+  .slide.on .steps > *:nth-child(2),
+  .slide.on .phrow > *:nth-child(2),
+  .slide.on .qa > *:nth-child(2){animation-delay:.16s}
+  .slide.on .steps > *:nth-child(3){animation-delay:.26s}
+  .slide.on .steps > *:nth-child(4){animation-delay:.36s}
+  .slide.on .steps > *:nth-child(5){animation-delay:.46s}
+  .slide.on .card .ln{animation:rise .4s ease-out both}
+  .slide.on .card .ln:nth-child(3){animation-delay:.24s}
+  .slide.on .card .ln:nth-child(4){animation-delay:.34s}
+
+  .slide.on > .plate.late{animation-name:riseSkew;animation-delay:1.5s;animation-duration:.6s}
+  .spark{animation:floaty 4.4s ease-in-out infinite}
+  .slide.on .plate.amber{animation:riseSkew .44s cubic-bezier(.2,.8,.3,1) both,
+                                   glowPulse 2.6s ease-in-out .8s infinite}
+}
+
+/* שקף מסי — הגיף יושב בדיוק במסגרת המצוירת, והכיתוב הצרוב מכוסה */
+.slide.art .vgif{position:absolute;z-index:2;object-fit:cover;
+  left:4.31%;top:27.42%;width:44.32%;height:45.06%;border-radius:1.1vw}
+.slide.art .vband{position:absolute;z-index:3;
+  left:14.2%;top:81.2%;width:68.5%;height:13%;
+  display:grid;place-items:center;text-align:center;
+  background:linear-gradient(180deg,#ffdc6b,#efb203);
+  border-radius:16px;color:#0a1830;
+  box-shadow:0 .6vh 2vh rgba(0,0,0,.45);
+  padding:0 2.5%;letter-spacing:-.4px;
+  font-family:'Assistant','Arial Hebrew',sans-serif;font-weight:800;line-height:1.05;
+  font-size:clamp(16px,3.1vw,45px)}
+.slide.art .vcap{position:absolute;z-index:3;
+  left:13.5%;top:72.0%;width:26.4%;height:7.4%;
+  display:grid;place-items:center;text-align:center;
+  background:#08182c;border:2px solid var(--neon);border-radius:999px;
+  box-shadow:0 0 14px var(--neon-dim);color:var(--chalk);
+  font-weight:800;font-size:clamp(9px,1.3vw,19px);letter-spacing:.3px}
+
+/* מקרן נמוך (720p) — מכווץ את השקף הצפוף */
+@media (max-height:830px){
+  .slide{padding-block:3.8vh 8vh}
+  .badge{margin-bottom:1.3vh}
+  .matrix{margin-top:1.1vh;gap:5px}
+  .matrix .cell{padding:.4em .35em}
+  .mh .mug{width:clamp(28px,3.8vw,50px)}
+  .sub{margin-top:1.5vh}
+  .two{margin-top:1.4vh}
+  .pill{margin-top:1.5vh}
+  .pkbig{width:min(58vw,455px)}
+  #drawState{margin-top:1vh;min-height:2.1em}
+}
+
+/* ================= ממשק ================= */
+#bar{position:fixed;top:0;right:0;height:5px;background:var(--amber);width:0;z-index:40;
+     transition:width .3s ease;box-shadow:0 0 12px rgba(255,200,61,.7)}
+#clock.hold{color:var(--amber);opacity:.85}
+#pauseK{cursor:pointer}
+#hud{position:fixed;bottom:0;left:0;right:0;z-index:40;display:flex;
+     justify-content:space-between;align-items:center;gap:10px;
+     padding:9px max(14px,env(safe-area-inset-right,0px)) max(9px,env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));
+     font-size:12.5px;font-weight:700;opacity:0;pointer-events:none;
+     transition:opacity .22s ease}
+#hud::before{content:"";position:absolute;inset:-26px 0 0 0;pointer-events:auto}
+#hud:hover{opacity:.62}
+#hud .k{pointer-events:auto;cursor:pointer}
+#clock{font-variant-numeric:tabular-nums;letter-spacing:1px}
+#clock.over{color:var(--red);opacity:1}
+#notes{position:fixed;inset:auto 0 0 0;z-index:50;background:#03091a;
+       border-top:3px solid var(--amber);max-height:46vh;overflow:auto;display:none;
+       padding:16px max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+#notes.on{display:block}
+#notes h3{margin:0 0 6px;font-size:13px;letter-spacing:2px;color:var(--amber)}
+#notes p{margin:0 0 7px;font-size:16px;line-height:1.6;max-width:72ch;white-space:pre-line}
+#notes .t{font-size:12px;opacity:.6;font-weight:800}
+
+@media print{
+  @page{size:A4 landscape;margin:0}
+  html,body{height:auto;overflow:visible}
+  #bar,#hud,#notes{display:none!important}
+  #stage{position:static}
+  .slide{position:relative;display:flex!important;inset:auto;width:297mm;height:209mm;
+         page-break-after:always;animation:none;
+         -webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+
+<!-- דודלים לשימוש חוזר -->
+<svg style="display:none">
+  <symbol id="d-arc" viewBox="0 0 120 80">
+    <path d="M8 66 C 26 18, 76 8, 112 30" fill="none" stroke="#fff" stroke-width="5"
+          stroke-linecap="round" stroke-dasharray="13 11"/>
+    <path d="M112 30 L 94 22 M112 30 L 100 44" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="d-x" viewBox="0 0 60 60">
+    <path d="M10 10 L50 50 M50 10 L10 50" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none"/>
+  </symbol>
+  <symbol id="d-o" viewBox="0 0 60 60">
+    <circle cx="30" cy="30" r="20" stroke="#fff" stroke-width="6" fill="none"/>
+  </symbol>
+  <symbol id="d-burst" viewBox="0 0 60 60">
+    <g stroke="#ffc83d" stroke-width="7" stroke-linecap="round">
+      <path d="M30 6 L30 20"/><path d="M8 18 L19 25"/><path d="M52 18 L41 25"/>
+      <path d="M12 44 L22 38"/><path d="M48 44 L38 38"/>
+    </g>
+  </symbol>
+</svg>
+
+<div id="stage">
+
+<!-- ═══════════ 1 · פתיחה ═══════════
+     להחליף כותרת? רק את התוכן של ה-h1.
+     חלופות בהערה בסוף הקובץ.
+══════════════════════════════════ -->
+<section class="slide on title art" data-t="לפני"
+  data-note="השקופית הזאת על המסך עוד לפני שאתה מתחיל — בזמן שמציגים אותך ואתה עולה. אתה אומר רק: 'אני גור, ואני רוצה לספר לכם על שני אסירים.' ולוחץ. השעון מתחיל רק בלחיצה הזאת, אז השקופית הזאת לא עולה לך בזמן.">
+  <div class="art-img" style="background-image:url('img/bg-title.jpg')"></div>
+  <div class="byline">
+    <div class="by">מאת</div>
+    <div class="who">גור אבגיל</div>
+    <div class="where">כיתה ד׳ · יום התלמיד</div>
+  </div>
+</section>
+
+
+<!-- ═══════════ 2 · דילמת האסיר ═══════════ -->
+<section class="slide bgp hard" data-t="0:00"
+  data-note="🔑 זו הדוגמה שהכול נשען עליה, והיא השקופית הארוכה ביותר חוץ מהאתגר — 30 שניות. ✋ ההסבר הולך לפי האלכסון, מהפינה הימנית העליונה ולמטה: 'שניהם שותקים — שנה לכל אחד.' (להצביע) 'אחד מלשין והשני שותק — המלשין הולך הביתה, והשני חוטף עשר.' (שתי המשבצות באמצע) 'שניהם מלשינים — חמש לכל אחד.' עצירה. ואז לאט, על השורה הצהובה: 'לכל אחד מהם משתלם להלשין. ודווקא בגלל זה — שניהם יוצאים גרוע יותר.'">
+  <div class="bgimg" style="background-image:url('img/bg-cell.jpg')"></div>
+  <span class="spark" style="top:7%;right:7%"><svg><use href="#d-burst"/></svg></span>
+  <span class="doodle tr" style="transform:scaleX(-1)"><svg><use href="#d-arc"/></svg></span>
+  <div class="badge">🚔 דילמת האסיר</div>
+  <div class="setup">שני חשודים. שני חדרים נפרדים. אי אפשר לדבר.</div>
+
+  <div class="matrix">
+    <div class="mh corner"></div>
+    <div class="mh"><img class="mug" src="img/prisoner-b.jpg" alt=""><span class="ic">🤐</span>שותק<span class="who">אסיר ב׳</span></div>
+    <div class="mh"><img class="mug" src="img/prisoner-b.jpg" alt=""><span class="ic">📢</span>מלשין<span class="who">אסיר ב׳</span></div>
+
+    <div class="mh"><img class="mug" src="img/prisoner-a.jpg" alt=""><span class="ic">🤐</span>שותק<span class="who">אסיר א׳</span></div>
+    <div class="cell best"><div class="big">שנה לכל אחד</div><div class="sm">1 + 1</div></div>
+    <div class="cell">
+      <div class="r"><b>א׳</b><span>10 שנים</span></div>
+      <div class="r"><b>ב׳</b><span class="amber">הולך הביתה</span></div>
+    </div>
+
+    <div class="mh"><img class="mug" src="img/prisoner-a.jpg" alt=""><span class="ic">📢</span>מלשין<span class="who">אסיר א׳</span></div>
+    <div class="cell">
+      <div class="r"><b>א׳</b><span class="amber">הולך הביתה</span></div>
+      <div class="r"><b>ב׳</b><span>10 שנים</span></div>
+    </div>
+    <div class="cell trap"><div class="big">5 שנים לכל אחד</div><div class="sm">5 + 5</div></div>
+  </div>
+
+  <div class="mxhint" id="mxHint"></div>
+  <div class="para"><span class="lb">💡</span><span>לכל אחד <u class="sq">משתלם</u> להלשין —<br>ושניהם יוצאים מופסדים</span></div>
+</section>
+
+
+<!-- ═══════════ 3 · ההגדרה ═══════════ -->
+<!-- ═══════════ 4 · המעבר לכדורגל ═══════════ -->
+<!-- ═══════════ 4 · שני מספרים, שקופית אחת ═══════════ -->
+<section class="slide bgp" data-t="0:45"
+  data-note="שני מספרים, ובזה נגמר כל החלק הטכני. 'בבעיטה חזקה לוקח לכדור בערך 0.4 שניות להגיע לשער. ולשוער לוקח בערך 0.6 שניות — להגיב ולקפוץ אל הכדור.' עצירה — ולתת לחדר להבין לבד. מישהו תמיד יקרא 'אז הוא לא יכול!' — וזה בדיוק הרגע להצביע על השורה הצהובה. ואז השורה שמחברת חזרה לאסירים: 'בדיוק כמו האסירים — התוצאה תלויה בבחירות של שניהם. לא רק בשלי.'  🔸 אם שואלים מה כלול ב-0.6: גם התגובה וגם הקפיצה. בערך 0.2 שניות לראות ולהחליט, ועוד בערך 0.4 להגיע לכדור.  🔸 אם שואלים מאיפה 0.4: 11 מטר חלקי בערך 27 מטר בשנייה. שני המספרים הם קירוב, לא מדידה ממחקר — אל תציג אותם כמחקר.">
+  <div class="bgimg" style="background-image:url('img/bg-runup.jpg')"></div>
+  <span class="doodle tl"><svg><use href="#d-arc"/></svg></span>
+  <span class="spark" style="top:13%;left:12%"><svg><use href="#d-burst"/></svg></span>
+  <div class="badge">⚽ ועכשיו לכדורגל</div>
+  <div class="vs" style="margin-top:1vh">
+    <div class="col win">
+      <div style="font-size:clamp(30px,5vw,64px);line-height:1">⚽</div>
+      <div class="n"><span class="ap">כ־</span>0.4</div>
+      <div class="lbl">שניות עד שהכדור<br><b>מגיע לשער</b><br>בבעיטה חזקה</div>
+    </div>
+    <div class="col lose">
+      <div style="font-size:clamp(30px,5vw,64px);line-height:1">🧤</div>
+      <div class="n"><span class="ap">כ־</span>0.6</div>
+      <div class="lbl">שניות עד שהשוער<br><b>מספיק להגיב</b><br>ולקפוץ לכדור</div>
+    </div>
+  </div>
+  <div class="plate amber" style="margin-top:2.6vh">
+    <h2 class="amber" style="font-size:clamp(19px,3.7vw,54px)">השוער חייב להחליט<br><u class="sq">לפני</u> שהוא בועט</h2>
+  </div>
+  <div class="pill" style="font-size:clamp(13px,1.85vw,26px);margin-top:2vh">
+    בדיוק כמו האסירים —<br>התוצאה תלויה ב<u class="sq">בחירות של שניהם</u>
+  </div>
+</section>
+
+
+<!-- ═══════════ 6 · שאלה לחדר ═══════════ -->
+<!-- ═══════════ 7 · אין פינה הכי טובה ═══════════ -->
+<section class="slide bgp hard" data-t="1:05"
+  data-note="זו המלכודת, ובה הכול. לדבר לאט, שורה-שורה: 'אם באמת יש פינה הכי טובה — כולם יבעטו אליה. ואם כולם בועטים אליה — השוער תמיד יהיה שם. ואז היא כבר לא הכי טובה.' עצירה של שנייה לפני השורה הצהובה.">
+  <div class="bgimg" style="background-image:url('img/bg-save.jpg')"></div>
+  <div class="plate"><h2>אם היה צד יותר טוב —</h2></div>
+  <div class="sub wide" style="font-size:clamp(17px,2.7vw,40px)">אז כולם היו בועטים אליו —<br>וגם השוער היה קופץ לשם.</div>
+  <div class="plate amber late" style="margin-top:4vh"><h2 class="amber">אז אין<br>צד יותר טוב</h2></div>
+</section>
+
+
+<!-- ═══════════ 8 · האתגר — הכללים ═══════════ -->
+<section class="slide" data-t="1:20"
+  data-note="⏱ עכשיו מתחיל הלב של ההרצאה. להקריא את חמשת הכללים מהר ובבירור, לוודא שכולם עומדים לפני שממשיכים, ולסיים במשפט: 'ורק שתדעו — גם אני לא יודע לאן אני בועט. המחשב מגריל את זה עכשיו, מולכם.' ✋ ימין ושמאל הם שלהם, כמו שהם רואים את המסך — להגיד את זה בקול ולהצביע.">
+  <span class="doodle tr" style="transform:scaleX(-1)"><svg><use href="#d-arc"/></svg></span>
+  <div class="badge">🤷 אז מה <u class="sq">כן</u> עושים?</div>
+  <div class="plate"><h2 style="font-size:clamp(25px,5.2vw,78px)">בואו ננסה.<br>אתם השוער.</h2></div>
+  <ol class="steps">
+    <li>כולם <span class="amber">עומדים</span></li>
+    <li>אני בועט — ימינה או שמאלה</li>
+    <li>אתם מצביעים לאן <span class="amber">לדעתכם אני אבעט</span></li>
+    <li>טעיתם? <span class="red">יושבים</span></li>
+    <li>שלושה סיבובים</li>
+  </ol>
+  <div class="pill" style="font-size:clamp(13px,1.75vw,24px)">
+    ימין ושמאל — <u class="sq">שלכם</u>, כמו שאתם רואים את המסך
+  </div>
+</section>
+
+
+<!-- ═══════════ 9 · ההגרלה החיה ═══════════ -->
+<section class="slide" id="draw" data-t="1:35"
+  data-note="🎲 כל לחיצה כאן = ספירה לאחור ואז בעיטה אחת. הכדור עף על המסך לכיוון שהמחשב מגריל ברגע זה — גם אתה לא יודע לאן.  סדר הפעולות בכל סיבוב: (1) לוחץ (2) המסך סופר 3 · 2 · 1 — תספור איתו בקול (3) בספירה כולם מצביעים ימינה או שמאלה עם היד (4) הכדור עף, ואתה מקריא מה שכתוב: 'בעטתי שמאלה — כל מי שהצביע ימינה, נא לשבת.'  🔸 אחרי כל בעיטה מופיע כפתור צהוב '⚽ בעיטה הבאה' — אפשר ללחוץ עליו עם העכבר, או פשוט ללחוץ קדימה. שניהם עושים אותו דבר.  🔸 אחרי שלוש בעיטות הכפתור נעלם ולחיצה נוספת מעבירה הלאה.">
+  <div class="badge">🎲 מגרילים עכשיו · מולכם</div>
+
+  <div class="pkbig">
+    <svg class="goal" viewBox="0 0 300 166" preserveAspectRatio="xMidYMid meet">
+      <g stroke="rgba(255,255,255,.2)" stroke-width="1.2">
+        <path d="M38 24 V124 M62 24 V124 M86 24 V124 M110 24 V124 M134 24 V124
+                 M158 24 V124 M182 24 V124 M206 24 V124 M230 24 V124 M254 24 V124"/>
+        <path d="M22 44 H278 M22 64 H278 M22 84 H278 M22 104 H278"/>
+      </g>
+      <path d="M22 124 V22 H278 V124" fill="none" stroke="#fff" stroke-width="6"
+            stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M6 130 H294" stroke="rgba(255,255,255,.45)" stroke-width="3.5" stroke-linecap="round"/>
+    </svg>
+    <div class="fl L" id="flL"></div>
+    <div class="fl R" id="flR"></div>
+    <div class="spot"></div>
+    <div class="bl" id="ball">⚽</div>
+    <div class="cd" id="cd"></div>
+  </div>
+
+  <div class="pips"><i id="p1"></i><i id="p2"></i><i id="p3"></i></div>
+  <div id="drawState">כולם עומדים?<br>לחיצה — ומתחילה ספירה.</div>
+  <div id="drawCtl">
+    <button id="kickBtn" class="main" hidden>⚽ בעיטה הבאה</button>
+    <button id="stopBtn" hidden>✋ עצור</button>
+    <button id="skipBtn">➡ הלאה</button>
+  </div>
+  <div id="drawHint"></div>
+</section>
+
+
+<!-- ═══════════ 10 · מה זה אומר ═══════════ -->
+<section class="slide" data-t="2:25"
+  data-note="🔑 זו השקופית שמסבירה למה עשינו את כל זה. היא בנויה כהשוואה, אז תקריא אותה כהשוואה — ימין קודם, ואז שמאל.  ימין: &#39;תחשבו רגע מה היה קורה אם תמיד הייתי בועט ימינה. בסיבוב הראשון חצי מכם היו יושבים — אבל אז הייתם קולטים את זה, ובסיבוב השני כולכם הייתם מצביעים לאותו צד — ואף אחד לא היה יושב.&#39;  שמאל: &#39;אבל אני לא בעטתי לפי הרגל. המחשב הגריל כל בעיטה מחדש. אז לא היה שום דפוס לתפוס — ובכל סיבוב שוב בערך חצי ישבו.&#39;  ואז הצהוב, לאט: &#39;הפכתי את עצמי למטבע. בכוונה.&#39;  עצירה. &#39;לא ניצחתי אתכם. דאגתי שלא יהיה מה לנצח.&#39;">
+  <span class="spark" style="top:9%;right:11%"><svg><use href="#d-burst"/></svg></span>
+  <div class="badge">🤔 אז מה קרה פה?</div>
+
+  <div class="two">
+    <div class="card b">
+      <div class="hd">אילו היה לי <span class="amber">הרגל</span></div>
+      <div class="ln">נניח שתמיד בעטתי ימינה.</div>
+      <div class="ln key"><b class="amber">הייתם מגלים אותי —<br>ומסיבוב שני אף אחד לא יושב.</b></div>
+    </div>
+    <div class="card a">
+      <div class="hd">אבל אני <span class="neon">הגרלתי</span></div>
+      <div class="ln">הגרלתי כל בעיטה מחדש.</div>
+      <div class="ln key"><b class="neon">אין דפוס — ובכל סיבוב<br>בערך חצי יושבים.</b></div>
+    </div>
+  </div>
+
+  <div class="plate amber" style="margin-top:2.2vh">
+    <h2 class="amber" style="font-size:clamp(19px,3.7vw,54px)">הפכתי את עצמי<br>למטבע — <u class="sq">בכוונה</u></h2>
+  </div>
+  </section>
+
+
+<!-- ═══════════ 11 · שני מצבים · שתי תשובות ═══════════ -->
+
+
+
+<!-- ═══════════ 11 · פון נוימן ═══════════ -->
+<section class="slide art" data-t="2:50"
+  data-note="🧮 השקף הזה מראה את עצמו — אל תקריא אותו. תגיד שלושה דברים בלבד:  (1) &#39;האיש הזה הוא ג&#39;ון פון נוימן, מתמטיקאי. ב-1928 הוא הוכיח משפט על משחקים כאלה.&#39;  (2) &#39;המשפט שלו נקרא מינימקס — איך מחליטים נכון כשיריב מנסה לנצח אותך.&#39;  🔑 (3) וזה המשפט שחייב לצאת, והוא לא כתוב על השקף: &#39;ומה שהוא הוכיח זה שבמצב כזה — דווקא להגריל זו התשובה הנכונה. זה לא ויתור. זאת המתמטיקה.&#39;  ואז הלאה.">
+  <div class="art-img" style="background-image:url('img/slide-neumann.jpg')"></div>
+</section>
+
+
+<!-- ═══════════ 12 · 1,417 בעיטות ═══════════ -->
+<section class="slide bgp hard" data-t="3:05"
+  data-note="וזה לא נשאר על הנייר. 'חוקר ספרדי בדק 1,417 בעיטות פנדל אמיתיות — וגילה שמקצוענים בועטים בדיוק לפי המתמטיקה.' והמשפט שהמורים ייקחו הביתה: 'הם לא למדו תורת משחקים. הם פשוט טובים.'">
+  <div class="bgimg" style="background-image:url('img/bg-save.jpg')"></div>
+  <span class="doodle bl"><svg><use href="#d-o"/></svg></span>
+  <div class="badge">📊 וזה נבדק באמת</div>
+  <div class="huge"><span id="bigNum">1,417</span><small>בעיטות פנדל אמיתיות</small></div>
+  <div class="pill">מקצוענים מערבבים<br>ימין ושמאל — <u class="sq">בלי שום הרגל</u></div>
+  <div class="pill amber" style="border-color:var(--amber);font-size:clamp(13px,1.8vw,25px)">
+    הם לא למדו תורת משחקים.<br>הם פשוט טובים.
+  </div>
+  </section>
+
+
+<!-- ═══════════ 13 · קבוצות שנעזרו בזה ═══════════ -->
+<section class="slide art" data-t="3:20"
+  data-note="שקופית מהירה, 8 שניות. 'וזה לא רק מחקר. לפני גמר גדול, נבחרות ממש יושבות ומנתחות מאות בעיטות — לאיזו פינה כל שחקן בועט, לאיזה צד כל שוער קופץ — ובונות מזה אסטרטגיה.' ⚠️ אל תזכיר שמות של יועצים ואל תגיד שמישהו ניצח בזכות זה.">
+  <div class="art-img" style="background-image:url('img/slide-2010.jpg')"></div>
+</section>
+
+
+<!-- ═══════════ 14 · מראדונה — מהמתמטיקה למגרש ═══════════ -->
+<section class="slide art" data-t="3:32" data-note="👑 שקף מראדונה. אל תקריא את הנקודות — תן להן רגע על המסך ותגיד במילים שלך: 'בדקו את כל בעיטות הפנדל של מראדונה לאורך הקריירה, ולא מצאו שום דפוס. אי אפשר היה לנחש לאן הוא יבעט.' 🔑 ואז: 'ובכדורגל לא קוראים לזה מתמטיקה. קוראים לזה בלתי צפוי.' המקור אמיתי ורשום בשקף המקורות: פלסיוס־ואֶרטה, Maradona plays Minimax, 2023 — אותו חוקר של 1,417 הבעיטות.">
+    <div class="art-img" style="background-image:url('img/slide-maradona.jpg')"></div>
+  </section>
+
+
+
+<!-- ═══════════ 15 · השורה התחתונה ═══════════ -->
+<!-- ═══════════ 15 · מקורות ═══════════ -->
+<section class="slide art" data-t="3:45"
+  data-note="⚽ השקף האחרון, ואת רובו תנו לסרטון לעשות. תגיד: &#39;ורק הערה אחת לסיום — בכדורגל אמיתי זה קצת יותר מסובך מהמטבע שלי.&#39;  תן לכדור לעוף פעם־פעמיים, ואז תקריא רק שתיים מארבע השורות — לא את כולן, אין זמן. הכי חזקות: &#39;לכל בועט יש צדדים שבהם הוא טוב יותר&#39; ו&#39;בעיטה לפינה עלולה להחמיץ את השער&#39;.  🔑 ואז השורה הצהובה למטה, וזה הסיום: &#39;אקראיות לא חייבת להיות בסיכויים שווים. גם מי שמגריל — מגריל לפי מה שהוא טוב בו.&#39;  תודה, וזהו.">
+  <div class="art-img" style="background-image:url('img/slide-messi.jpg')"></div>
+  <img class="vgif" src="img/messi.gif" alt="מסי בועט וכובש">
+  <div class="vcap">מסי · בעיטה חופשית</div>
+  <div class="vband">אקראיות לא חייבת להיות בסיכויים שווים.</div>
+</section>
+
+<section class="slide art" data-t="3:55"
+  data-note="🎬 שקף הסיום. אל תקריא את שלוש השורות — הן על המסך, הקהל קורא אותן לבד. תן לשקף שנייה, ואז תגיד רק את הפס התחתון, לאט ובמבט לקהל:  &#39;תורת המשחקים לא מבטיחה שננצח בכל פעם — אבל היא עוזרת לנו לבחור אסטרטגיה שתגדיל את סיכויי ההצלחה שלנו.&#39;  עצירה. &#39;תודה.&#39;  ואם מישהו שואל שאלה — השקף הזה נשאר על המסך, והוא נותן לך את שלוש התשובות ביד.">
+  <div class="art-img" style="background-image:url('img/slide-conclusion.jpg')"></div>
+</section>
+
+<section class="slide srcwrap" data-t="—" data-note="לא מציגים את השקופית הזאת. היא למורים, ולמקרה שמישהו שואל 'מאיפה המספרים?'. אפשר גם להדפיס רק אותה ולהשאיר.">
+  <div class="badge">📚 מקורות</div>
+
+  <div class="srcs">
+    <div class="src">
+      <b>משפט המינימקס</b>
+      <span>John von Neumann, &ldquo;Zur Theorie der<br>Gesellschaftsspiele&rdquo;, Math. Annalen 100, 1928</span>
+      <a href="https://eudml.org/doc/159291" target="_blank">eudml.org/doc/159291 &middot; הסריקה המלאה, חינם</a>
+    </div>
+
+    <div class="src">
+      <b>1,417 בעיטות פנדל</b>
+      <span>Palacios-Huerta, &ldquo;Professionals Play Minimax&rdquo;<br>Review of Economic Studies, 2003</span>
+      <a href="https://eprints.lse.ac.uk/26561/" target="_blank">eprints.lse.ac.uk/26561 &middot; המאמר המלא, חינם</a>
+    </div>
+
+    <div class="src">
+      <b>מראדונה &middot; הפנדלים שלו</b>
+      <span>Palacios-Huerta, &ldquo;Maradona plays Minimax&rdquo;<br>Sports Economics Review 1, 100001, 2023</span>
+      <a href="https://doi.org/10.1016/j.serev.2022.100001" target="_blank">doi.org/10.1016/j.serev.2022.100001</a>
+    </div>
+
+    <div class="src">
+      <b>הטיית הפעולה אצל שוערים</b>
+      <span>Bar-Eli, Azar, Ritov, Keidar-Levin &amp; Schein<br>Journal of Economic Psychology, 2007</span>
+      <a href="https://bps.org.uk/research-digest/dont-jump-advice-goalkeepers-economic-psychology" target="_blank">bps.org.uk &middot; סיכום קריא באנגלית</a>
+      <em>286 בעיטות &middot; עמידה במרכז מצילה כ-33%, קפיצה כ-13% &mdash; ורק כ-6% נשארים במקום</em>
+    </div>
+  </div>
+
+  <div class="tiny" style="margin-top:1.6vh">0.4 ו-0.6 שניות הם קירוב וחישוב, לא מדידה ממחקר.<br>
+    0.4 = 11 מטר ÷ כ-27 מטר בשנייה &middot; 0.6 = תגובה (כ-0.2) ועוד קפיצה (כ-0.4)</div>
+</section>
+
+
+</div>
+
+<!-- ════════════════════════════════════════════════════════════
+     חלופות לכותרת הפתיחה — להעתיק אחת לתוך ה-h1 בשקופית הראשונה:
+
+     א.  מבית הכלא<br><span class="amber">למגרש הכדורגל</span>
+         (הנוכחית — הכי מסקרנת, הכי פחות מסגירה על מה זה)
+
+     ב.  0.4<br><span class="amber">שניות</span>
+         (מסתורי ושקט)
+
+     ג.  למה <span class="amber">אסור</span><br>לדעת מה אני עושה
+         (אומרת את הרעיון עצמו, ועדיין לא מסגירה)
+
+     ד.  הפנדל<br><span class="amber">המושלם</span>
+         (הכי ברור, הכי פחות מפתיע)
+═══════════════════════════════════════════════════════════════ -->
+
+<div id="hud">
+  <span><span class="k" id="prevK">→ אחורה</span> · <span class="k" id="nextK">← קדימה</span> · N הערות · F מסך מלא · R איפוס</span>
+  <span><span class="k" id="pauseK">⏸ השהה</span> <span id="clock">0:00</span></span>
+  <span id="pg">1 / 15</span>
+</div>
+
+<div id="notes">
+  <h3>מה אומרים כאן</h3>
+  <p class="t" id="nt"></p>
+  <p id="nb"></p>
+</div>
+
+<script>
+var S     = Array.prototype.slice.call(document.querySelectorAll('.slide')),
+    i     = 0,
+    bar   = document.getElementById('bar'),
+    pg    = document.getElementById('pg'),
+    clock = document.getElementById('clock'),
+    pauseK= document.getElementById('pauseK'),
+    notes = document.getElementById('notes'),
+    nt    = document.getElementById('nt'),
+    nb    = document.getElementById('nb'),
+    started = null, timer = null, paused = false, pausedAt = 0;
+
+pg.textContent = '1 / ' + S.length;
+
+/* ---------- ההגרלה ---------- */
+/* החתימה העליונה — נוספת לכל שקף שאינו תמונה מלאה */
+S.forEach(function(sec){
+  if(sec.classList.contains('art')) return;
+  var c = document.createElement('div');
+  c.className = 'topchip';
+  var im = document.createElement('img');
+  im.src = 'img/logo.png'; im.alt = 'תורת המשחקים';
+  c.appendChild(im);
+  sec.appendChild(c);
+});
+
+/* ── דילמת האסיר: חשיפה מדורגת, תא אחרי תא ── */
+var MX = (function(){
+  var sec = null, cells = [], mhs = [], para = null, hint = null, step = 0;
+  var S_ = document.querySelectorAll('.slide');
+  for(var i=0;i<S_.length;i++){ if(S_[i].querySelector('.matrix')){ sec = S_[i]; break; } }
+  if(!sec) return {el:null, reset:function(){}, next:function(){return false;}};
+  cells = Array.prototype.slice.call(sec.querySelectorAll('.matrix .cell'));
+  mhs   = Array.prototype.slice.call(sec.querySelectorAll('.matrix .mh'));
+  para  = sec.querySelector('.para');
+  hint  = sec.querySelector('#mxHint');
+
+  /* לכל תא: מי העמודה ומי השורה שמאירות אותו, ומה גור אומר */
+  var MAP = [
+    {col:1, row:3, t:'שניהם שתקו — שנה לכל אחד.'},
+    {col:2, row:3, t:'א׳ שתק, ב׳ הלשין — א׳ חוטף 10 שנים, ב׳ הולך הביתה.'},
+    {col:1, row:4, t:'הפוך: א׳ הלשין, ב׳ שתק.'},
+    {col:2, row:4, t:'שניהם הלשינו — חמש שנים לכל אחד.'}
+  ];
+
+  function clearLit(){ mhs.forEach(function(m){ m.classList.remove('lit'); m.classList.remove('dim'); }); }
+
+  function reset(){
+    step = 0;
+    cells.forEach(function(c){ c.classList.add('hid'); c.classList.remove('now','fade','cmp'); });
+    if(para) para.classList.add('hid');
+    clearLit();
+    if(hint) hint.textContent = 'לחיצה — ונפתח התא הראשון.';
+  }
+
+  function next(){
+    if(step >= cells.length + 1) return false;
+    if(step < cells.length){
+      var m = MAP[step];
+      cells.forEach(function(c){ c.classList.remove('now'); });
+      clearLit();
+      mhs.forEach(function(h, k){ if(k !== m.col && k !== m.row && k !== 0) h.classList.add('dim'); });
+      if(mhs[m.col]) mhs[m.col].classList.add('lit');
+      if(mhs[m.row]) mhs[m.row].classList.add('lit');
+      cells[step].classList.remove('hid');
+      cells[step].classList.add('now');
+      if(hint) hint.textContent = m.t;
+      step++;
+      return true;
+    }
+    if(step === cells.length){
+      /* ההשוואה: 1+1 מול 5+5 */
+      clearLit();
+      cells.forEach(function(c){ c.classList.remove('now'); c.classList.add('fade'); });
+      cells[0].classList.remove('fade'); cells[0].classList.add('now','cmp');
+      cells[3].classList.remove('fade'); cells[3].classList.add('now','cmp');
+      if(hint) hint.textContent = 'שנה לכל אחד — אם שניהם שותקים. חמש — אם כל אחד בוחר לבד את מה שמשתלם לו.';
+      if(para) para.classList.remove('hid');
+      step++;
+      return true;
+    }
+    cells.forEach(function(c){ c.classList.remove('now'); c.classList.remove('fade'); c.classList.remove('cmp'); });
+    clearLit();
+    if(para) para.classList.remove('hid');
+    if(hint) hint.textContent = '';
+    step++;
+    return true;
+  }
+  return {el:sec, reset:reset, next:next};
+})();
+
+var PK = {
+  el:    document.getElementById('draw'),
+  ball:  document.getElementById('ball'),
+  flL:   document.getElementById('flL'),
+  flR:   document.getElementById('flR'),
+  cd:    document.getElementById('cd'),
+  state: document.getElementById('drawState'),
+  hint:  document.getElementById('drawHint'),
+  btn:   document.getElementById('kickBtn'),
+  pips:  [document.getElementById('p1'),document.getElementById('p2'),document.getElementById('p3')],
+  round: 0, busy: false, timers: []
+};
+
+var WORD = { L:'שמאלה', R:'ימינה' };
+
+function rand(n){
+  var a = new Uint32Array(1);
+  (window.crypto || window.msCrypto).getRandomValues(a);
+  return a[0] % n;
+}
+
+function T(fn, ms){ PK.timers.push(setTimeout(fn, ms)); }
+function clearT(){ PK.timers.forEach(clearTimeout); PK.timers = []; }
+
+function bump(txt){
+  PK.cd.textContent = txt;
+  PK.cd.classList.remove('go');
+  void PK.cd.offsetWidth;
+  PK.cd.classList.add('go');
+}
+
+function resetDraw(){
+  clearT();
+  PK.round = 0; PK.busy = false;
+  PK.ball.className = 'bl';
+  PK.flL.className = 'fl L'; PK.flR.className = 'fl R';
+  PK.cd.classList.remove('go'); PK.cd.textContent = '';
+  PK.pips.forEach(function(p){ p.classList.remove('on'); });
+  PK.state.innerHTML = 'כולם עומדים?<br>לחיצה — ומתחילה ספירה.';
+  PK.hint.textContent = '';
+  PK.btn.hidden = false;
+  PK.btn.textContent = '⚽ מתחילים';
+  if(PK.stop) PK.stop.hidden = true;
+}
+
+/* סיבוב אחד: ספירה לאחור ➜ בעיטה ➜ תוצאה. מחזיר true כל עוד יש מה לעשות כאן */
+function abortKick(){
+  clearT();
+  PK.busy = false;
+  if(PK.round > 0) PK.round--;
+  if(PK.round < 3 && PK.pips[PK.round]) PK.pips[PK.round].classList.remove('on');
+  PK.ball.className = 'bl';
+  PK.flL.className = 'fl L'; PK.flR.className = 'fl R';
+  PK.cd.classList.remove('go'); PK.cd.textContent = '';
+  PK.state.innerHTML = PK.round === 0
+    ? 'כולם עומדים?<br>לחיצה — ומתחילה ספירה.'
+    : 'עצרנו באמצע. אפשר להתחיל את הסיבוב מחדש.';
+  PK.hint.textContent = '';
+  PK.btn.hidden = false;
+  PK.btn.textContent = PK.round === 0 ? '⚽ מתחילים' : '⚽ שוב';
+  if(PK.stop) PK.stop.hidden = true;
+}
+
+function kick(fromBtn){
+  if(PK.busy) return true;
+  if(PK.round >= 3 && !fromBtn) return false;
+
+  PK.busy = true;
+  PK.round++;
+  var d   = rand(2) ? 'R' : 'L';
+  var opp = (d === 'R') ? 'L' : 'R';
+
+  PK.btn.hidden = true;
+  if(PK.stop) PK.stop.hidden = false;
+  PK.hint.textContent = '';
+  PK.ball.className = 'bl';
+  PK.flL.className = 'fl L'; PK.flR.className = 'fl R';
+  PK.state.innerHTML = '🖐 מצביעים — עכשיו!';
+
+  ['3','2','1'].forEach(function(n, k){ T(function(){ bump(n); }, k * 720); });
+
+  T(function(){
+    PK.state.innerHTML = '⚽ בועט…';
+    bump('⚽');
+    void PK.ball.offsetWidth;
+    PK.ball.classList.add(d === 'L' ? 'goL' : 'goR');
+  }, 2160);
+
+  T(function(){ (d === 'L' ? PK.flL : PK.flR).classList.add('on'); }, 2860);
+
+  T(function(){
+    if(PK.round <= 3) PK.pips[PK.round - 1].classList.add('on');
+    PK.state.innerHTML =
+      'סיבוב ' + PK.round + ' · בעטתי <span class="amber">' + WORD[d] + '</span>' +
+      '<br>כל מי שהצביע ' + WORD[opp] + ' — <span class="red">נא לשבת</span>';
+    PK.btn.hidden = false;
+    if(PK.stop) PK.stop.hidden = true;
+    if(PK.round < 3){
+      PK.btn.textContent = '⚽ בעיטה הבאה';
+      PK.hint.textContent = 'סיבוב ' + (PK.round + 1) + ' — לחיצה, ואז ספירה.';
+    } else {
+      PK.btn.textContent = '⚽ סיבוב נוסף';
+      PK.hint.textContent = 'מי שעדיין עומד — הציל ' + PK.round + ' פעמים ברצף. חץ קדימה ממשיך הלאה.';
+    }
+    PK.busy = false;
+  }, 3110);
+
+  return true;
+}
+
+PK.stop = document.getElementById('stopBtn');
+PK.skip = document.getElementById('skipBtn');
+
+function syncCtl(){
+  PK.stop.hidden = !PK.busy;
+  PK.btn.hidden  = PK.busy;
+}
+PK.btn.addEventListener('click', function(e){ e.stopPropagation(); kick(true); syncCtl(); });
+PK.stop.addEventListener('click', function(e){ e.stopPropagation(); abortKick(); syncCtl(); });
+PK.skip.addEventListener('click', function(e){ e.stopPropagation(); clearT(); PK.busy = false; show(i + 1); });
+
+/* ---------- ניווט ---------- */
+function show(k){
+  if(k < 0 || k >= S.length) return;
+  if(S[i] === PK.el) clearT();
+  S[i].classList.remove('on');
+  i = k;
+  S[i].classList.add('on');
+  bar.style.width = ((i + 1) / S.length * 100) + '%';
+  pg.textContent  = (i + 1) + ' / ' + S.length;
+  nt.textContent  = S[i].dataset.t || '';
+  nb.textContent  = S[i].dataset.note || '';
+  if(S[i] === PK.el) resetDraw();
+  var bn = S[i].querySelector('#bigNum');
+  if(bn) rollDigits(bn, 1417, 820);
+      if(MX.el && S[i] === MX.el) MX.reset();
+}
+
+/* ספירה עולה עדינה למספר הגדול */
+function rollDigits(el, to, ms){
+  if(el._rollT){ clearInterval(el._rollT); el._rollT = null; }
+  var chars = String(to).replace(/\B(?=(\d{3})+(?!\d))/g, ',').split('');
+  el.textContent = '';
+  var dg = [];
+  chars.forEach(function(c){
+    var sp = document.createElement('span');
+    if(c >= '0' && c <= '9'){
+      sp.className = 'dg';
+      sp.textContent = String(Math.floor(Math.random()*10));
+      dg.push({el: sp, fin: c});
+    } else {
+      sp.textContent = c;
+    }
+    el.appendChild(sp);
+  });
+  if(!dg.length) return;
+  var n = dg.length, e = 0, STEP = 45;
+  dg.forEach(function(d, k){ d.settle = ms * (0.5 + 0.5 * (k / (n - 1 || 1))); });
+  el._rollT = setInterval(function(){
+    e += STEP;
+    var live = false;
+    for(var k = 0; k < n; k++){
+      var d = dg[k];
+      if(e >= d.settle){ d.el.textContent = d.fin; }
+      else { live = true; d.el.textContent = String(Math.floor(Math.random()*10)); }
+    }
+    if(!live){ clearInterval(el._rollT); el._rollT = null; }
+  }, STEP);
+}
+
+function countUp(el, to, ms){
+  var t0 = null;
+  function step(ts){
+    if(t0 === null) t0 = ts;
+    var k = Math.min(1, (ts - t0) / ms);
+    var e = 1 - Math.pow(1 - k, 3);
+    el.textContent = Math.round(to * e).toLocaleString('en-US');
+    if(k < 1) requestAnimationFrame(step);
+  }
+  el.textContent = '0';
+  requestAnimationFrame(step);
+}
+
+/* השהיית השעון */
+function togglePause(){
+  if(started === null) return;
+  if(paused){
+    started += Date.now() - pausedAt;
+    timer = setInterval(tick, 500);
+    paused = false;
+    pauseK.textContent = '⏸ השהה';
+    clock.classList.remove('hold');
+  } else {
+    clearInterval(timer); timer = null;
+    pausedAt = Date.now(); paused = true;
+    pauseK.textContent = '▶ המשך';
+    clock.classList.add('hold');
+  }
+}
+pauseK.addEventListener('click', function(e){ e.stopPropagation(); togglePause(); });
+
+function go(d){
+  /* אחורה באמצע ספירה — מבטל את הסיבוב במקום להתחיל אותו מחדש */
+  if(d < 0 && S[i] === PK.el && PK.busy){ abortKick(); return; }
+  if(started === null && d > 0){
+    started = Date.now();
+    timer = setInterval(tick, 500);
+  }
+  if(d > 0 && S[i] === PK.el && kick()) return;
+    if(d > 0 && MX.el && S[i] === MX.el && MX.next()) return;
+  show(i + d);
+}
+
+function tick(){
+  var s = Math.floor((Date.now() - started) / 1000);
+  clock.textContent = Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2);
+  clock.classList.toggle('over', s > 240);
+}
+
+document.addEventListener('keydown', function(e){
+  var k = e.key;
+  if(k === 'ArrowLeft' || k === ' ' || k === 'Enter' || k === 'PageDown'){ e.preventDefault(); go(1);  }
+  else if(k === 'ArrowRight' || k === 'PageUp')                          { e.preventDefault(); go(-1); }
+  else if(k === 'Home')  show(0);
+  else if(k === 'End')   show(S.length - 1);
+  else if(k === 'p' || k === 'P' || k === 'פ'){ e.preventDefault(); togglePause(); }
+  else if(k === 'n' || k === 'N' || k === 'ן'){ notes.classList.toggle('on'); }
+  else if(k === 'f' || k === 'F' || k === 'כ'){
+    if(document.fullscreenElement) document.exitFullscreen();
+    else document.documentElement.requestFullscreen();
+  }
+  else if(k === 'r' || k === 'R' || k === 'ר'){
+    clearInterval(timer); started = null; timer = null;
+    clock.textContent = '0:00'; clock.classList.remove('over');
+  }
+});
+
+document.getElementById('nextK').onclick = function(){ go(1);  };
+document.getElementById('prevK').onclick = function(){ go(-1); };
+document.getElementById('stage').addEventListener('click', function(){ go(1); });
+
+show(0);
+</script>
+</body>
+</html>
