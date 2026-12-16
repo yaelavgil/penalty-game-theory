@@ -437,10 +437,15 @@ u.sq{text-decoration:none;box-shadow:inset 0 -.28em 0 rgba(255,200,61,.55)}
 #home:hover{opacity:1;transform:scale(1.08);box-shadow:0 0 18px rgba(63,208,255,.45)}
 #home:active{transform:scale(.94)}
 
+.thanks{font-family:'Assistant','Arial Hebrew',sans-serif;font-weight:700;
+  font-size:clamp(26px,5.2vw,74px);line-height:1.02;color:var(--amber);
+  text-shadow:0 0 34px rgba(255,200,61,.5);margin-bottom:.9vh}
+.badge.srcbadge{font-size:clamp(11px,1.4vw,19px);opacity:.82}
+
 /* ══ שקף המקורות — שתי עמודות, נכנס למסך אחד ══ */
-.slide.srcwrap{justify-content:flex-start;padding-block:6.5vh 7vh}
+.slide.srcwrap{justify-content:flex-start;padding-block:4.2vh 5vh}
 .srcs{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.1vw,16px);
-      width:100%;max-width:min(92vw,1060px);margin-top:2.2vh;text-align:right}
+      width:100%;max-width:min(92vw,1060px);margin-top:1.5vh;text-align:right}
 .src{border:1.5px solid rgba(63,208,255,.3);border-radius:12px;
      background:rgba(8,20,46,.55);padding:.7em .85em;
      display:flex;flex-direction:column;gap:.2em}
@@ -862,7 +867,8 @@ u.sq{text-decoration:none;box-shadow:inset 0 -.28em 0 rgba(255,200,61,.55)}
 </section>
 
 <section class="slide srcwrap" data-t="—" data-note="לא מציגים את השקופית הזאת. היא למורים, ולמקרה שמישהו שואל 'מאיפה המספרים?'. אפשר גם להדפיס רק אותה ולהשאיר.">
-  <div class="badge">📚 מקורות</div>
+  <div class="thanks">תודה שהקשבתם!</div>
+  <div class="badge srcbadge">📚 מקורות</div>
 
   <div class="srcs">
     <div class="src">
