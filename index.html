@@ -4,6 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>מבית הכלא למגרש הכדורגל — גור אבגיל</title>
+<meta name="description" content="מה הקשר בין שני אסירים לבעיטת פנדל? מצגת של גור אבגיל ליום התלמורים — תורת המשחקים, עם הגרלה חיה מול הקהל.">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="יום התלמורים · חופי״ם">
+<meta property="og:locale" content="he_IL">
+<meta property="og:url" content="https://yaelavgil.github.io/penalty-game-theory/">
+<meta property="og:title" content="מה הקשר בין שני אסירים לבעיטת פנדל?">
+<meta property="og:description" content="מצגת של גור אבגיל · כיתה ד׳ · תורת המשחקים בארבע דקות, עם הגרלה חיה מול הקהל.">
+<meta property="og:image" content="https://yaelavgil.github.io/penalty-game-theory/og-preview.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="שני אסירים בתא, חץ כתום, ושער כדורגל">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="מה הקשר בין שני אסירים לבעיטת פנדל?">
+<meta name="twitter:description" content="מצגת של גור אבגיל · כיתה ד׳ · תורת המשחקים בארבע דקות.">
+<meta name="twitter:image" content="https://yaelavgil.github.io/penalty-game-theory/og-preview.jpg">
+
+<meta name="theme-color" content="#081530">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="favicon.png" sizes="180x180">
+<link rel="apple-touch-icon" href="favicon.png">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&display=swap">
@@ -400,6 +424,18 @@ u.sq{text-decoration:none;box-shadow:inset 0 -.28em 0 rgba(255,200,61,.55)}
   color:var(--neon);opacity:.78;letter-spacing:.5px;
   transform:rotate(-2.2deg);
   border-bottom:2px dashed rgba(63,208,255,.45);padding-bottom:.25em}
+
+/* ══ חזרה לתחילת המצגת — בצד, לא מפריע ══ */
+#home{position:fixed;z-index:45;
+  left:max(14px,env(safe-area-inset-left,0px));
+  bottom:calc(max(9px,env(safe-area-inset-bottom,0px)) + 42px);
+  width:clamp(30px,3vw,42px);aspect-ratio:1;border-radius:50%;
+  display:grid;place-items:center;cursor:pointer;
+  background:rgba(6,18,42,.72);border:2px solid rgba(63,208,255,.4);
+  color:var(--neon);font-size:clamp(14px,1.5vw,20px);line-height:1;
+  opacity:.14;transition:opacity .22s ease, transform .22s ease, box-shadow .22s ease}
+#home:hover{opacity:1;transform:scale(1.08);box-shadow:0 0 18px rgba(63,208,255,.45)}
+#home:active{transform:scale(.94)}
 
 /* ══ שקף המקורות — שתי עמודות, נכנס למסך אחד ══ */
 .slide.srcwrap{justify-content:flex-start;padding-block:6.5vh 7vh}
@@ -878,6 +914,8 @@ u.sq{text-decoration:none;box-shadow:inset 0 -.28em 0 rgba(255,200,61,.55)}
          (הכי ברור, הכי פחות מפתיע)
 ═══════════════════════════════════════════════════════════════ -->
 
+<div id="home" title="חזרה לשקף הראשון">⌂</div>
+
 <div id="hud">
   <span><span class="k" id="prevK">→ אחורה</span> · <span class="k" id="nextK">← קדימה</span> · N הערות · F מסך מלא · R איפוס</span>
   <span><span class="k" id="pauseK">⏸ השהה</span> <span id="clock">0:00</span></span>
@@ -1182,6 +1220,13 @@ function togglePause(){
 }
 pauseK.addEventListener('click', function(e){ e.stopPropagation(); togglePause(); });
 
+function goHome(){
+  if(PK.el && S[i] === PK.el){ clearT(); PK.busy = false; }
+  show(0);
+}
+document.getElementById('home')
+  .addEventListener('click', function(e){ e.stopPropagation(); goHome(); });
+
 function go(d){
   /* אחורה באמצע ספירה — מבטל את הסיבוב במקום להתחיל אותו מחדש */
   if(d < 0 && S[i] === PK.el && PK.busy){ abortKick(); return; }
@@ -1206,7 +1251,8 @@ document.addEventListener('keydown', function(e){
   else if(k === 'ArrowRight' || k === 'PageUp')                          { e.preventDefault(); go(-1); }
   else if(k === 'Home')  show(0);
   else if(k === 'End')   show(S.length - 1);
-  else if(k === 'p' || k === 'P' || k === 'פ'){ e.preventDefault(); togglePause(); }
+  else if(k === 'Home'){ e.preventDefault(); goHome(); return; }
+  if(k === 'p' || k === 'P' || k === 'פ'){ e.preventDefault(); togglePause(); }
   else if(k === 'n' || k === 'N' || k === 'ן'){ notes.classList.toggle('on'); }
   else if(k === 'f' || k === 'F' || k === 'כ'){
     if(document.fullscreenElement) document.exitFullscreen();
