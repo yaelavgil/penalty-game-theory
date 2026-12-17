@@ -565,6 +565,12 @@ u.sq{text-decoration:none;box-shadow:inset 0 -.28em 0 rgba(255,200,61,.55)}
   padding:0 2.5%;letter-spacing:-.4px;
   font-family:'Assistant','Arial Hebrew',sans-serif;font-weight:800;line-height:1.05;
   font-size:clamp(16px,3.1vw,45px)}
+/* רצועה רחבה — מכסה את הרצועה התחתונה של שקף המסקנה.
+   ה-AI כתב שם ״תהצלחה״ במקום ״ההצלחה״, והטקסט צרוב בתמונה. */
+.slide.art .vband.full{
+  left:6.3%;top:81.2%;width:89.4%;height:14.6%;
+  font-size:clamp(13px,2.35vw,34px);line-height:1.18;padding:0 3%;
+}
 .slide.art .vcap{position:absolute;z-index:3;
   left:13.5%;top:72.0%;width:26.4%;height:7.4%;
   display:grid;place-items:center;text-align:center;
@@ -984,6 +990,7 @@ body.present.portrait:not(.rot) #rotate{display:flex}
 <section class="slide art" data-t="3:55"
   data-note="🎬 שקף הסיום. אל תקריא את שלוש השורות — הן על המסך, הקהל קורא אותן לבד. תן לשקף שנייה, ואז תגיד רק את הפס התחתון, לאט ובמבט לקהל:  &#39;תורת המשחקים לא מבטיחה שננצח בכל פעם — אבל היא עוזרת לנו לבחור אסטרטגיה שתגדיל את סיכויי ההצלחה שלנו.&#39;  עצירה. &#39;תודה.&#39;  ואם מישהו שואל שאלה — השקף הזה נשאר על המסך, והוא נותן לך את שלוש התשובות ביד.">
   <div class="art-img" style="background-image:url('img/slide-conclusion.jpg')"></div>
+  <div class="vband full">🏆 &nbsp;תורת המשחקים לא מבטיחה שננצח בכל פעם, אבל היא עוזרת לנו<br>לבחור אסטרטגיה שתגדיל את סיכויי ההצלחה שלנו.</div>
 </section>
 
 <section class="slide srcwrap" data-t="—" data-note="לא מציגים את השקופית הזאת. היא למורים, ולמקרה שמישהו שואל 'מאיפה המספרים?'. אפשר גם להדפיס רק אותה ולהשאיר.">
@@ -1529,6 +1536,71 @@ document.addEventListener('keydown', function(e){
 
 syncOrient();
 show(0);
+
+/* ============================================================
+   מצב ייצוא — ?cap=N  (N=1..38)
+   מצייר פריים בודד מתוך 38, בלי אף טיימר ובלי אנימציה,
+   בדיוק באותו רצף שבו נבנה הייצוא הקודם — כדי שגור
+   ימשיך להכיר את המצגת שקף־שקף.
+   הבנייה עצמה: export/build.py
+   ============================================================ */
+(function(){
+  var q = new URLSearchParams(location.search);
+  if(!q.has('cap')) return;
+  var n = parseInt(q.get('cap'), 10);
+  if(!(n >= 1 && n <= 38)) return;
+
+  var st = document.createElement('style');
+  st.textContent =
+    '*{animation:none!important;transition:none!important}' +
+    '#bar,#hud,#home,#notes,#present,#exit,#flip,#rotate,#tapnav,' +
+    '#stopBtn,#skipBtn{display:none!important}' +
+    '.cd{opacity:1!important;transform:none!important}';
+  document.head.appendChild(st);
+
+  /* חמשת הסיבובים כפי שהם בייצוא הקיים — לא להחליף */
+  var DIRS  = ['L','R','R','L','L'];
+  var WORDS = {L:'שמאלה', R:'ימינה'};
+
+  function drawFrame(round, phase){
+    var d = DIRS[round-1], opp = (d === 'R') ? 'L' : 'R';
+    PK.flL.className = 'fl L'; PK.flR.className = 'fl R';
+    pipsReset();
+    if(phase < 3){
+      PK.ball.className = 'bl'; PK.ball.style.cssText = '';
+      PK.btn.hidden = true;
+      PK.hint.textContent = '';
+      PK.state.innerHTML = '🖐 מצביעים — עכשיו!';
+      PK.cd.textContent = ['3','2','1'][phase];
+      pipOn(round - 1);
+    } else {
+      PK.cd.textContent = '';
+      PK.ball.className = 'bl ' + (d === 'L' ? 'goL' : 'goR');
+      PK.ball.style.cssText = (d === 'L')
+        ? 'left:25%;bottom:55%;transform:translateX(-50%) scale(.62) rotate(-560deg)'
+        : 'left:75%;bottom:55%;transform:translateX(-50%) scale(.62) rotate(560deg)';
+      pipOn(round);
+      PK.state.innerHTML =
+        'סיבוב ' + round + ' · בעטתי <span class="amber">' + WORDS[d] + '</span>' +
+        '<br>כל מי שהצביע ' + WORDS[opp] + ' — <span class="red">נא לשבת</span>';
+      /* בייצוא סטטי אין על מה ללחוץ: הכפתור והרמז־ללחיצה מוסתרים,
+         בדיוק כמו בייצוא הקודם. נשאר רק המשפט המסכם. */
+      PK.btn.hidden = true;
+      PK.hint.textContent = round < 3
+        ? ''
+        : 'מי שעדיין עומד — הציל ' + round + ' פעמים ברצף.';
+    }
+  }
+
+  if(n === 1)        { show(0); }
+  else if(n <= 7)    { show(1); MX.reset(); for(var i = 0; i < n - 2; i++) MX.next(); }
+  else if(n <= 10)   { show(n - 6); }            /* 8→2 · 9→3 · 10→4 */
+  else if(n <= 30)   { show(5); drawFrame(Math.floor((n - 11) / 4) + 1, (n - 11) % 4); }
+  else               { show(n - 25); }           /* 31→6 … 38→13 */
+
+  document.documentElement.setAttribute('data-cap', String(n));
+})();
+
 </script>
 </body>
 </html>
