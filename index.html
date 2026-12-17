@@ -2,7 +2,11 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="המצגת של גור">
 <title>מבית הכלא למגרש הכדורגל — גור אבגיל</title>
 <meta name="description" content="מה הקשר בין שני אסירים לבעיטת פנדל? מצגת של גור אבגיל ליום התלמורים — תורת המשחקים, עם הגרלה חיה מול הקהל.">
 
@@ -299,7 +303,7 @@ u.sq{text-decoration:none;box-shadow:inset 0 -.28em 0 rgba(255,200,61,.55)}
 @keyframes tick{0%{opacity:0;transform:scale(1.9)}22%{opacity:1;transform:scale(1)}
                 72%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.8)}}
 
-.pips{display:flex;gap:clamp(8px,1.4vw,18px);justify-content:center;margin-top:1.4vh}
+.pips{display:flex;flex-wrap:wrap;gap:clamp(8px,1.4vw,18px);justify-content:center;margin-top:1.4vh;max-width:70vw}
 .pips i{width:clamp(11px,1.5vw,20px);aspect-ratio:1;border-radius:50%;
   border:2px solid rgba(255,255,255,.4);background:transparent;transition:.3s}
 .pips i.on{background:var(--amber);border-color:var(--amber);box-shadow:0 0 14px rgba(255,200,61,.7)}
@@ -605,7 +609,106 @@ u.sq{text-decoration:none;box-shadow:inset 0 -.28em 0 rgba(255,200,61,.55)}
 #notes p{margin:0 0 7px;font-size:16px;line-height:1.6;max-width:72ch;white-space:pre-line}
 #notes .t{font-size:12px;opacity:.6;font-weight:800}
 
+/* ================= מצב הצגה ================= */
+
+/* העטיפה. כשהיא מסובבת, גם הילדים ה-fixed שבתוכה מסתובבים איתה. */
+#deck{position:fixed;inset:0;z-index:1}
+
+/* סיבוב תוכנה — למכשיר שנעול לאורך ולכן לא מסתובב פיזית.
+   rotate(-90deg) ואז translateX(-100%) מניח את השקף בדיוק על המסך,
+   והראש שלו בקצה השמאלי — כלומר מטים את המכשיר עם כיוון השעון. */
+body.rot #deck{
+  width:100dvh;height:100dvw;inset:auto;top:0;left:0;
+  transform-origin:top left;
+  transform:rotate(-90deg) translateX(-100%);
+}
+/* ההפך, למי שנוח לו להטות נגד כיוון השעון */
+body.rot.flip #deck{transform:rotate(90deg) translateY(-100%)}
+
+/* כפתור הכניסה */
+#present{
+  position:fixed;z-index:80;
+  bottom:max(14px,env(safe-area-inset-bottom,0px));
+  left:max(14px,env(safe-area-inset-left,0px));
+  font-family:inherit;font-size:15px;font-weight:800;letter-spacing:.4px;
+  color:#0a1830;background:linear-gradient(180deg,#ffdc6b,#efb203);
+  border:0;border-radius:999px;padding:12px 20px;cursor:pointer;
+  box-shadow:0 4px 18px rgba(0,0,0,.5);
+  -webkit-tap-highlight-color:transparent;
+}
+#present:active{transform:translateY(1px)}
+body.present #present{display:none}
+
+/* כפתור היציאה */
+#exit{
+  position:fixed;z-index:80;display:none;
+  top:max(10px,env(safe-area-inset-top,0px));
+  left:max(10px,env(safe-area-inset-left,0px));
+  width:42px;height:42px;border-radius:50%;
+  font-family:inherit;font-size:19px;line-height:1;font-weight:700;
+  color:#fff;background:rgba(6,20,46,.55);border:1.5px solid rgba(255,255,255,.3);
+  cursor:pointer;opacity:.4;transition:opacity .2s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+#exit:hover,#exit:active{opacity:1}
+body.present #exit{display:block}
+
+#flip{
+  position:fixed;z-index:80;display:none;
+  top:max(10px,env(safe-area-inset-top,0px));
+  left:calc(max(10px,env(safe-area-inset-left,0px)) + 50px);
+  width:42px;height:42px;border-radius:50%;
+  font-size:17px;line-height:1;border:1.5px solid rgba(255,255,255,.3);
+  color:#fff;background:rgba(6,20,46,.55);cursor:pointer;opacity:.4;
+  transition:opacity .2s ease;-webkit-tap-highlight-color:transparent;
+}
+#flip:hover,#flip:active{opacity:1}
+body.present.rot #flip{display:block}
+
+/* אזורי הקשה לדפדוף — רק במגע, רק במצב הצגה */
+#tapnav{display:none}
+body.present #tapnav{
+  position:fixed;inset:0;z-index:60;pointer-events:none;
+  justify-content:space-between;align-items:center;
+}
+@media (hover:none){
+  body.present #tapnav{display:flex}
+  body.present #tapnav .tn{
+    pointer-events:auto;width:17vw;max-width:90px;height:100%;
+    display:grid;place-items:center;font-size:30px;color:#fff;opacity:0;
+    transition:opacity .25s ease;-webkit-tap-highlight-color:transparent;
+  }
+  body.present #tapnav.show .tn{opacity:.33}
+  /* במגע אין hover, אז סרגל התחתית חייב להיות גלוי מעצמו */
+  #hud{opacity:.5}
+  #hud .kb{display:none}
+}
+
+/* בקשת הסיבוב */
+#rotate{
+  position:fixed;inset:0;z-index:90;display:none;
+  flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  background:#05102a;color:#fff;text-align:center;
+  padding:24px max(18px,env(safe-area-inset-right,0px)) 24px max(18px,env(safe-area-inset-left,0px));
+}
+body.present.portrait:not(.rot) #rotate{display:flex}
+#rotate .ric{font-size:64px;animation:tilt 1.9s ease-in-out infinite}
+@keyframes tilt{0%,55%,100%{transform:rotate(0)}75%{transform:rotate(-90deg)}}
+#rotate .rtx{font-size:23px;font-weight:800;line-height:1.3}
+#rotate .rsb{font-size:15px;opacity:.65;margin-top:-6px}
+#rotate button{
+  font-family:inherit;font-size:15px;font-weight:800;margin-top:10px;
+  color:#0a1830;background:linear-gradient(180deg,#ffdc6b,#efb203);
+  border:0;border-radius:999px;padding:12px 22px;cursor:pointer;
+}
+#rotate button.lnk{
+  background:none;color:#fff;opacity:.55;font-weight:700;
+  text-decoration:underline;padding:6px;margin-top:2px;
+}
+@media (prefers-reduced-motion:reduce){#rotate .ric{animation:none}}
+
 @media print{
+  #present,#exit,#flip,#rotate,#tapnav{display:none!important}
   @page{size:A4 landscape;margin:0}
   html,body{height:auto;overflow:visible}
   #bar,#hud,#notes{display:none!important}
@@ -617,6 +720,20 @@ u.sq{text-decoration:none;box-shadow:inset 0 -.28em 0 rgba(255,200,61,.55)}
 </style>
 </head>
 <body>
+
+<!-- כפתור כניסה למצב הצגה — מחוץ ל-#deck כדי שלא יסתובב איתו -->
+<button id="present" type="button">▶&nbsp; מצב הצגה</button>
+
+<!-- בקשת סיבוב — מוצגת רק במצב הצגה, כשהמכשיר לאורך -->
+<div id="rotate">
+  <div class="ric">📱</div>
+  <div class="rtx">סובבו את המכשיר לרוחב</div>
+  <div class="rsb">המצגת בנויה למסך אופקי</div>
+  <button id="forceRot" type="button">המכשיר נעול? הצגה מסובבת</button>
+  <button id="rotExit"  type="button" class="lnk">ביטול</button>
+</div>
+
+<div id="deck">
 <div id="bar"></div>
 
 <!-- דודלים לשימוש חוזר -->
@@ -699,18 +816,21 @@ u.sq{text-decoration:none;box-shadow:inset 0 -.28em 0 rgba(255,200,61,.55)}
   <div class="bgimg" style="background-image:url('img/bg-runup.jpg')"></div>
   <span class="doodle tl"><svg><use href="#d-arc"/></svg></span>
   <span class="spark" style="top:13%;left:12%"><svg><use href="#d-burst"/></svg></span>
-  <div class="badge">⚽ ועכשיו לכדורגל</div>
+  <div class="badge">⚽ ועכשיו לכדורגל — בעיטת פנדל</div>
   <div class="vs" style="margin-top:1vh">
     <div class="col win">
       <div style="font-size:clamp(30px,5vw,64px);line-height:1">⚽</div>
       <div class="n"><span class="ap">כ־</span>0.4</div>
-      <div class="lbl">שניות עד שהכדור<br><b>מגיע לשער</b><br>בבעיטה חזקה</div>
+      <div class="lbl">שניות עד שהכדור<br><b>מגיע לשער</b><br>בפנדל, בבעיטה חזקה</div>
     </div>
     <div class="col lose">
       <div style="font-size:clamp(30px,5vw,64px);line-height:1">🧤</div>
       <div class="n"><span class="ap">כ־</span>0.6</div>
       <div class="lbl">שניות עד שהשוער<br><b>מספיק להגיב</b><br>ולקפוץ לכדור</div>
     </div>
+  </div>
+  <div class="tiny" style="margin-top:1.2vh;opacity:.78">
+    שני המספרים הם של <b>בעיטת פנדל</b> — מ-11 מטר, מנקודת הפנדל
   </div>
   <div class="plate amber" style="margin-top:2.6vh">
     <h2 class="amber" style="font-size:clamp(19px,3.7vw,54px)">השוער חייב להחליט<br><u class="sq">לפני</u> שהוא בועט</h2>
@@ -743,7 +863,7 @@ u.sq{text-decoration:none;box-shadow:inset 0 -.28em 0 rgba(255,200,61,.55)}
     <li>אני בועט — ימינה או שמאלה</li>
     <li>אתם מצביעים לאן <span class="amber">לדעתכם אני אבעט</span></li>
     <li>טעיתם? <span class="red">יושבים</span></li>
-    <li>שלושה סיבובים</li>
+    <li>חוזרים על זה <span class="amber">כמה פעמים שרוצים</span></li>
   </ol>
   <div class="pill" style="font-size:clamp(13px,1.75vw,24px)">
     ימין ושמאל — <u class="sq">שלכם</u>, כמו שאתם רואים את המסך
@@ -753,7 +873,7 @@ u.sq{text-decoration:none;box-shadow:inset 0 -.28em 0 rgba(255,200,61,.55)}
 
 <!-- ═══════════ 9 · ההגרלה החיה ═══════════ -->
 <section class="slide" id="draw" data-t="1:35"
-  data-note="🎲 כל לחיצה כאן = ספירה לאחור ואז בעיטה אחת. הכדור עף על המסך לכיוון שהמחשב מגריל ברגע זה — גם אתה לא יודע לאן.  סדר הפעולות בכל סיבוב: (1) לוחץ (2) המסך סופר 3 · 2 · 1 — תספור איתו בקול (3) בספירה כולם מצביעים ימינה או שמאלה עם היד (4) הכדור עף, ואתה מקריא מה שכתוב: 'בעטתי שמאלה — כל מי שהצביע ימינה, נא לשבת.'  🔸 אחרי כל בעיטה מופיע כפתור צהוב '⚽ בעיטה הבאה' — אפשר ללחוץ עליו עם העכבר, או פשוט ללחוץ קדימה. שניהם עושים אותו דבר.  🔸 אחרי שלוש בעיטות הכפתור נעלם ולחיצה נוספת מעבירה הלאה.">
+  data-note="🎲 כל לחיצה כאן = ספירה לאחור ואז בעיטה אחת. הכדור עף על המסך לכיוון שהמחשב מגריל ברגע זה — גם אתה לא יודע לאן.  סדר הפעולות בכל סיבוב: (1) לוחץ (2) המסך סופר 3 · 2 · 1 — תספור איתו בקול (3) בספירה כולם מצביעים ימינה או שמאלה עם היד (4) הכדור עף, ואתה מקריא מה שכתוב: 'בעטתי שמאלה — כל מי שהצביע ימינה, נא לשבת.'  🔸 אחרי כל בעיטה מופיע כפתור צהוב '⚽ עוד סיבוב' — אפשר ללחוץ עליו עם העכבר, או פשוט ללחוץ קדימה. שניהם עושים אותו דבר.  🔸 אין מגבלת סיבובים. הכפתור ⚽ עוד סיבוב תמיד שם — אפשר להריץ חמישה, עשרה, כמה שהקהל נהנה. ➡ הלאה עובר לשקף הבא.">
   <div class="badge">🎲 מגרילים עכשיו · מולכם</div>
 
   <div class="pkbig">
@@ -774,7 +894,7 @@ u.sq{text-decoration:none;box-shadow:inset 0 -.28em 0 rgba(255,200,61,.55)}
     <div class="cd" id="cd"></div>
   </div>
 
-  <div class="pips"><i id="p1"></i><i id="p2"></i><i id="p3"></i></div>
+  <div class="pips" id="pips"><i></i><i></i><i></i></div>
   <div id="drawState">כולם עומדים?<br>לחיצה — ומתחילה ספירה.</div>
   <div id="drawCtl">
     <button id="kickBtn" class="main" hidden>⚽ בעיטה הבאה</button>
@@ -897,8 +1017,8 @@ u.sq{text-decoration:none;box-shadow:inset 0 -.28em 0 rgba(255,200,61,.55)}
     </div>
   </div>
 
-  <div class="tiny" style="margin-top:1.6vh">0.4 ו-0.6 שניות הם קירוב וחישוב, לא מדידה ממחקר.<br>
-    0.4 = 11 מטר ÷ כ-27 מטר בשנייה &middot; 0.6 = תגובה (כ-0.2) ועוד קפיצה (כ-0.4)</div>
+  <div class="tiny" style="margin-top:1.6vh">0.4 ו-0.6 שניות הם של <b>בעיטת פנדל</b>, והם קירוב וחישוב — לא מדידה ממחקר.<br>
+    0.4 = 11 מטר (נקודת הפנדל) ÷ כ-27 מטר בשנייה &middot; 0.6 = תגובה (כ-0.2) ועוד קפיצה (כ-0.4)</div>
 </section>
 
 
@@ -923,7 +1043,7 @@ u.sq{text-decoration:none;box-shadow:inset 0 -.28em 0 rgba(255,200,61,.55)}
 <div id="home" title="חזרה לשקף הראשון">⌂</div>
 
 <div id="hud">
-  <span><span class="k" id="prevK">→ אחורה</span> · <span class="k" id="nextK">← קדימה</span> · N הערות · F מסך מלא · R איפוס</span>
+  <span><span class="k" id="prevK">→ אחורה</span> · <span class="k" id="nextK">← קדימה</span><span class="kb"> · N הערות · F מסך מלא · R איפוס</span></span>
   <span><span class="k" id="pauseK">⏸ השהה</span> <span id="clock">0:00</span></span>
   <span id="pg">1 / 15</span>
 </div>
@@ -933,6 +1053,16 @@ u.sq{text-decoration:none;box-shadow:inset 0 -.28em 0 rgba(255,200,61,.55)}
   <p class="t" id="nt"></p>
   <p id="nb"></p>
 </div>
+
+<!-- יציאה — בתוך #deck כדי שיסתובב עם התוכן ויישאר קריא -->
+<button id="exit" type="button" title="יציאה ממצב הצגה">✕</button>
+<button id="flip" type="button" title="להפוך את כיוון הסיבוב">🔄</button>
+<div id="tapnav" aria-hidden="true">
+  <span class="tn" id="tapPrev">›</span>
+  <span class="tn" id="tapNext">‹</span>
+</div>
+
+</div><!-- /#deck -->
 
 <script>
 var S     = Array.prototype.slice.call(document.querySelectorAll('.slide')),
@@ -1034,9 +1164,19 @@ var PK = {
   state: document.getElementById('drawState'),
   hint:  document.getElementById('drawHint'),
   btn:   document.getElementById('kickBtn'),
-  pips:  [document.getElementById('p1'),document.getElementById('p2'),document.getElementById('p3')],
+  pips:  document.getElementById('pips'),
   round: 0, busy: false, timers: []
 };
+
+/* הנקודות גדלות עם מספר הסיבובים — אין תקרה */
+function pipsReset(){
+  PK.pips.innerHTML = '<i></i><i></i><i></i>';
+}
+function pipOn(n){
+  while(PK.pips.children.length < n) PK.pips.appendChild(document.createElement('i'));
+  for(var k = 0; k < PK.pips.children.length; k++)
+    PK.pips.children[k].classList.toggle('on', k < n);
+}
 
 var WORD = { L:'שמאלה', R:'ימינה' };
 
@@ -1062,7 +1202,7 @@ function resetDraw(){
   PK.ball.className = 'bl';
   PK.flL.className = 'fl L'; PK.flR.className = 'fl R';
   PK.cd.classList.remove('go'); PK.cd.textContent = '';
-  PK.pips.forEach(function(p){ p.classList.remove('on'); });
+  pipsReset();
   PK.state.innerHTML = 'כולם עומדים?<br>לחיצה — ומתחילה ספירה.';
   PK.hint.textContent = '';
   PK.btn.hidden = false;
@@ -1075,7 +1215,7 @@ function abortKick(){
   clearT();
   PK.busy = false;
   if(PK.round > 0) PK.round--;
-  if(PK.round < 3 && PK.pips[PK.round]) PK.pips[PK.round].classList.remove('on');
+  pipOn(PK.round);
   PK.ball.className = 'bl';
   PK.flL.className = 'fl L'; PK.flR.className = 'fl R';
   PK.cd.classList.remove('go'); PK.cd.textContent = '';
@@ -1116,19 +1256,17 @@ function kick(fromBtn){
   T(function(){ (d === 'L' ? PK.flL : PK.flR).classList.add('on'); }, 2860);
 
   T(function(){
-    if(PK.round <= 3) PK.pips[PK.round - 1].classList.add('on');
+    pipOn(PK.round);
     PK.state.innerHTML =
       'סיבוב ' + PK.round + ' · בעטתי <span class="amber">' + WORD[d] + '</span>' +
       '<br>כל מי שהצביע ' + WORD[opp] + ' — <span class="red">נא לשבת</span>';
     PK.btn.hidden = false;
     if(PK.stop) PK.stop.hidden = true;
-    if(PK.round < 3){
-      PK.btn.textContent = '⚽ בעיטה הבאה';
-      PK.hint.textContent = 'סיבוב ' + (PK.round + 1) + ' — לחיצה, ואז ספירה.';
-    } else {
-      PK.btn.textContent = '⚽ סיבוב נוסף';
-      PK.hint.textContent = 'מי שעדיין עומד — הציל ' + PK.round + ' פעמים ברצף. חץ קדימה ממשיך הלאה.';
-    }
+    PK.btn.textContent = '⚽ עוד סיבוב';
+    PK.hint.textContent = PK.round < 3
+      ? 'סיבוב ' + (PK.round + 1) + ' — לחיצה, ואז ספירה.'
+      : 'מי שעדיין עומד — הציל ' + PK.round + ' פעמים ברצף.'
+        + ' אפשר להמשיך כמה שרוצים · ➡ הלאה עובר הלאה.';
     PK.busy = false;
   }, 3110);
 
@@ -1272,8 +1410,124 @@ document.addEventListener('keydown', function(e){
 
 document.getElementById('nextK').onclick = function(){ go(1);  };
 document.getElementById('prevK').onclick = function(){ go(-1); };
-document.getElementById('stage').addEventListener('click', function(){ go(1); });
 
+/* ═══════════════ מצב הצגה ═══════════════
+   שלוש מערכות שאינן קיימות בכל מכשיר, וכל אחת נכשלת בשקט:
+   · Fullscreen API   — אין בכלל באייפון (רק ב-<video>). יש באנדרואיד, באייפד ובמחשב.
+   · נעילת אוריינטציה — אנדרואיד בלבד, ורק בתוך מסך מלא.
+   · Wake Lock        — מונע כיבוי מסך באמצע ההצגה.
+   מה שעובד בכל מקום הוא הסיבוב ב-CSS, ולכן הוא רשת הביטחון. */
+
+var B       = document.body,
+    presBtn = document.getElementById('present'),
+    exitBtn = document.getElementById('exit'),
+    tapnav  = document.getElementById('tapnav'),
+    wake    = null;
+
+function isPortrait(){ return window.innerHeight > window.innerWidth; }
+
+function syncOrient(){
+  B.classList.toggle('portrait', isPortrait());
+  /* חזר פיזית לרוחב — הסיבוב התוכנתי כבר רק מפריע */
+  if(!isPortrait()) B.classList.remove('rot');
+}
+
+async function enterPresent(){
+  B.classList.add('present');
+  syncOrient();
+  try{ if(document.documentElement.requestFullscreen) await document.documentElement.requestFullscreen({navigationUI:'hide'}); }
+  catch(e){}
+  try{ if(screen.orientation && screen.orientation.lock) await screen.orientation.lock('landscape'); }
+  catch(e){}
+  try{ if(navigator.wakeLock) wake = await navigator.wakeLock.request('screen'); }
+  catch(e){}
+  syncOrient();
+  flashTapNav();
+}
+
+function leavePresent(){
+  B.classList.remove('present','rot','flip');
+  try{ if(screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); }catch(e){}
+  try{ if(document.fullscreenElement) document.exitFullscreen(); }catch(e){}
+  if(wake){ try{ wake.release(); }catch(e){} wake = null; }
+}
+
+presBtn.addEventListener('click', function(e){ e.stopPropagation(); enterPresent(); });
+exitBtn.addEventListener('click', function(e){ e.stopPropagation(); leavePresent(); });
+
+document.getElementById('forceRot').addEventListener('click', function(e){
+  e.stopPropagation(); B.classList.add('rot'); flashTapNav();
+});
+document.getElementById('flip').addEventListener('click', function(e){
+  e.stopPropagation(); B.classList.toggle('flip');
+});
+document.getElementById('rotExit').addEventListener('click', function(e){
+  e.stopPropagation(); leavePresent();
+});
+
+/* המשתמש יצא ממסך מלא דרך הדפדפן — לסנכרן */
+document.addEventListener('fullscreenchange', function(){
+  if(!document.fullscreenElement && B.classList.contains('present') && !isTouch) leavePresent();
+});
+
+window.addEventListener('resize', syncOrient);
+window.addEventListener('orientationchange', function(){ setTimeout(syncOrient, 180); });
+
+/* המסך נכבה וחזר — ה-wake lock משתחרר מעצמו */
+document.addEventListener('visibilitychange', async function(){
+  if(document.visibilityState === 'visible' && B.classList.contains('present') && !wake){
+    try{ if(navigator.wakeLock) wake = await navigator.wakeLock.request('screen'); }catch(e){}
+  }
+});
+
+/* ═══════════════ ניווט במגע ═══════════════ */
+
+var isTouch = window.matchMedia('(hover:none)').matches;
+
+function flashTapNav(){
+  if(!isTouch) return;
+  tapnav.classList.add('show');
+  clearTimeout(tapnav._t);
+  tapnav._t = setTimeout(function(){ tapnav.classList.remove('show'); }, 1700);
+}
+document.getElementById('tapNext').addEventListener('click', function(e){ e.stopPropagation(); go(1);  flashTapNav(); });
+document.getElementById('tapPrev').addEventListener('click', function(e){ e.stopPropagation(); go(-1); flashTapNav(); });
+
+/* החלקה. כשהתצוגה מסובבת ב-CSS גם כיווני האצבע מסתובבים,
+   ולכן תנועה אופקית על המסך היא תנועה אנכית במונחי השקף. */
+var stage = document.getElementById('stage'), tx = 0, ty = 0, moved = false;
+
+stage.addEventListener('touchstart', function(e){
+  if(e.touches.length !== 1) return;
+  tx = e.touches[0].clientX; ty = e.touches[0].clientY; moved = false;
+}, {passive:true});
+
+stage.addEventListener('touchend', function(e){
+  var t = e.changedTouches[0], dx = t.clientX - tx, dy = t.clientY - ty;
+  /* תרגום מתנועת האצבע על המסך לתנועה במערכת הצירים של השקף.
+     rotate(-90deg): ציר ה-x של השקף מצויר על ציר ה-y של המסך. */
+  var rot  = B.classList.contains('rot'),
+      flip = B.classList.contains('flip'),
+      along = rot ? (flip ? -dy : dy) : dx,   /* לאורך השקף */
+      perp  = rot ? dx : dy;                  /* ניצב לו */
+  if(Math.abs(along) < 45 || Math.abs(along) < Math.abs(perp)) return;  /* לא החלקה */
+  moved = true;
+  go(along < 0 ? 1 : -1);   /* כמו החיצים: שמאלה = קדימה */
+  flashTapNav();
+}, {passive:true});
+
+stage.addEventListener('click', function(){
+  if(moved){ moved = false; return; }   /* זו הייתה החלקה, לא הקשה */
+  if(isTouch && B.classList.contains('present')){ flashTapNav(); }
+  go(1);
+});
+
+/* Esc יוצא ממצב הצגה גם כשאין מסך מלא לצאת ממנו */
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape' && B.classList.contains('present')) leavePresent();
+});
+
+syncOrient();
 show(0);
 </script>
 </body>
